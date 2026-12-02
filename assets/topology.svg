@@ -63,7 +63,14 @@
     <path d="m505 151 5-34 42 22-5 36z" fill="#213e68"/><path d="m509 149 4-26 34 18-4 26z" fill="#0c1e3a"/><path d="m498 161 27 14m-22-17 27 14" stroke="#5273a4"/>
   </g>
   <g fill="#9fbde5" font-family="ui-monospace, monospace" font-size="10.5" letter-spacing=".8">
-    <text x="259" y="65">R1</text><text x="65" y="164">PC-01</text><text x="115" y="232">SW1</text><text x="448" y="62">AP-01</text><text x="498" y="210">PC-02</text>
+    <style>
+      #az { display: none; }
+      #az:target { display: inline; }
+      #az:target ~ .english-labels { display: none; }
+    </style>
+    <text x="65" y="164">PC-01</text><text x="448" y="62">AP-01</text>
+    <g id="az" lang="az"><text x="245" y="65">R1 / MARŞRUTLAYICI</text><text x="110" y="232">SW1 / KOMMUTATOR</text><text x="498" y="210">NOUTBUK</text></g>
+    <g class="english-labels" lang="en"><text x="259" y="65">R1 / ROUTER</text><text x="115" y="232">SW1 / SWITCH</text><text x="498" y="210">LAPTOP</text></g>
   </g>
   <path d="M239 216h10" stroke="#466caa"/><text x="255" y="219" fill="#839dc5" font-family="ui-monospace, monospace" font-size="10.5">192.168.1.0/24</text>
 </svg>

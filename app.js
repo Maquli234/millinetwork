@@ -315,6 +315,7 @@ guide.addEventListener("close", () => {
 function translatePage() {
   document.documentElement.lang = language;
   $("language").value = language;
+  document.querySelector(".topology img").src = "assets/topology.svg" + (language === "az" ? "#az" : "");
   document.querySelectorAll("[data-text]").forEach(el => {
     el.textContent = t(el.dataset.text, el.dataset);
   });

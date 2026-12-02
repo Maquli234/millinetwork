@@ -425,7 +425,7 @@ const QUESTIONS = [
   },
   {
     id: "q35", topic: 4,
-    prompt: {en: "Two different MAC addresses repeatedly claim the gateway IP. What should you check before concluding ARP spoofing occurred?", az: "İki fərqli MAC ünvanı təkrarən eyni şlüz IP ünvanına sahib olduğunu bildirir. ARP saxtalaşdırması nəticəsinə gəlməzdən əvvəl nəyi yoxlamaq lazımdır?"},
+    prompt: {en: "Two different MAC addresses repeatedly claim the gateway IP. What should you check before concluding ARP spoofing occurred?", az: "İki fərqli MAC ünvanı təkrarən eyni şlüz IP ünvanına sahib olduğunu bildirir. Bunun ARP saxtalaşdırması olduğuna qərar verməzdən əvvəl nəyi yoxlamaq lazımdır?"},
     options: [
       option(0, "Whether the DNS TTL expired", "DNS qeydinin TTL müddətinin bitib-bitmədiyini"),
       option(1, "The documented gateway MACs and any authorized failover", "Şlüzün sənədləşdirilmiş MAC ünvanlarını və ehtiyat şlüzə keçidin nəzərdə tutulub-tutulmadığını"),
@@ -447,7 +447,7 @@ const QUESTIONS = [
     type: "command",
     prompt: {en: "Display the Linux kernel’s current neighbor cache so you can inspect local IP-to-MAC mappings.", az: "Yerli IP ünvanlarının hansı MAC ünvanlarına uyğun olduğunu yoxlamaq üçün Linux nüvəsinin cari qonşu keşini göstərən əmri yazın."},
     answer: "ip neigh",
-    explanation: {en: "The neighbor cache lists known link-layer addresses and their reachability state on each interface.", az: "Qonşu keşində hər bir interfeys üzrə məlum kanal səviyyəsi ünvanları və həmin qonşuların əlçatanlıq vəziyyəti göstərilir."},
+    explanation: {en: "The neighbor cache lists known link-layer addresses and their reachability state on each interface.", az: "Qonşu keşində hər interfeys üçün məlum kanal səviyyəsi ünvanları və həmin qonşuların əlçatanlıq vəziyyəti göstərilir."},
   },
   {
     id: "q38", topic: 5,
@@ -550,7 +550,7 @@ const QUESTIONS = [
   },
   {
     id: "q47", topic: 6,
-    prompt: {en: "Which clients can directly reach this IPv4 listener, without a proxy or forwarding rule?", az: "Hansı müştərilər proksi və ya yönləndirmə qaydası olmadan bu IPv4 bağlantılarını gözləyən soketə birbaşa qoşula bilər?"},
+    prompt: {en: "Which clients can directly reach this IPv4 listener, without a proxy or forwarding rule?", az: "Hansı müştərilər bu IPv4 soketinə proksi və ya yönləndirmə qaydası olmadan birbaşa qoşula bilər?"},
     options: [
       option(0, "Any client on the local subnet", "Yerli alt şəbəkədəki istənilən müştəri"),
       option(1, "Clients in the same network namespace using loopback", "Eyni şəbəkə ad fəzasında geridönüş interfeysindən istifadə edən müştərilər"),
