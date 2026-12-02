@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Still Got The Blues</title>
+  <link rel="icon" href="/assets/network-node.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/language.js"></script>
+  <script defer src="/classroom.js"></script>
+  <script defer src="/admin.js"></script>
+</head>
+<body>
+<header class="top"><div class="top-inner wrap">
+  <div class="brand"><img src="/assets/network-node.svg" alt="" width="36" height="36"><strong lang="en">Still Got The Blues</strong></div>
+  <div class="header-tools">
+    <label class="language-control"><i aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></i><select id="language" data-label="language" aria-label="Language"><option value="en" lang="en">English</option><option value="az" lang="az">Azərbaycan dili</option></select></label>
+    <button class="guide-button" id="logout" data-text="signOut" hidden>Log out</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <h1 class="dashboard-heading" data-text="teacherDashboard">Teacher dashboard</h1>
+  <section class="panel entry-panel" id="login-panel">
+    <h2 data-text="teacherLogin">Teacher sign-in</h2>
+    <form id="login-form" novalidate>
+      <label for="login-name" data-text="username">Username</label><input id="login-name" autocomplete="username" required>
+      <label for="login-password" data-text="password">Password</label><input id="login-password" type="password" autocomplete="current-password" required>
+      <button class="submit" data-text="signIn">Sign in</button>
+    </form>
+  </section>
+  <p id="dashboard-message" role="status"></p>
+  <section id="dashboard" hidden>
+    <p class="report-explanation" data-text="observed"></p>
+    <section class="panel report-table">
+      <h2 data-text="dashboardRuns">Quiz runs</h2>
+      <div class="table-scroll" tabindex="0" data-label="dashboardRuns"><table>
+        <thead><tr><th data-text="username"></th><th data-text="question"></th><th data-text="visibilityLabel"></th><th data-text="lastReported"></th><th data-text="updated"></th><th data-text="hiddenCount"></th><th data-text="completion"></th></tr></thead>
+        <tbody id="runs"></tbody>
+      </table></div><p id="empty" data-text="noRuns" hidden></p>
+    </section>
+    <section class="panel report-table" id="details" hidden aria-labelledby="details-heading">
+      <h2 id="details-heading"><span data-text="timeline"></span> · <span id="detail-name"></span></h2>
+      <ol id="events"></ol><p id="no-events" data-text="noEvents"></p>
+    </section>
+  </section>
+</main>
+</body></html>

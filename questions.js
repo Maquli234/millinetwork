@@ -15,7 +15,7 @@ function option(id, en, az) {
 
 const QUESTIONS = [
   {
-    id: "q01", topic: 0,
+    id: "q01", topic: 0, difficulty: "easy",
     prompt: {en: "Which OSI layer routes packets between different IP networks?", az: "Müxtəlif IP şəbəkələri arasında paketləri OSI modelinin hansı səviyyəsi yönləndirir?"},
     options: [
       option(0, "Data link layer", "Kanal səviyyəsi"),
@@ -27,7 +27,7 @@ const QUESTIONS = [
     explanation: {en: "The network layer (Layer 3) handles IP addressing and routing. A router uses the destination IP address to choose the next hop.", az: "IP ünvanlama və marşrutlaşdırma şəbəkə səviyyəsində (3-cü səviyyədə) həyata keçirilir. Marşrutlayıcı növbəti keçidi təyinat IP ünvanına əsasən seçir."},
   },
   {
-    id: "q02", topic: 0,
+    id: "q02", topic: 0, difficulty: "easy",
     prompt: {en: "In the four-layer TCP/IP model, where does an HTTP request get its meaning?", az: "Dörd səviyyəli TCP/IP modelində HTTP sorğusunun mənası hansı səviyyədə müəyyən olunur?"},
     options: [
       option(0, "Link layer", "Kanal səviyyəsində"),
@@ -39,7 +39,7 @@ const QUESTIONS = [
     explanation: {en: "The application layer defines HTTP methods, headers, and responses. TCP can carry those bytes without interpreting the request.", az: "HTTP metodları, başlıqları və cavabları tətbiq səviyyəsində müəyyən olunur. TCP həmin baytları sorğunun mənasını şərh etmədən daşıya bilir."},
   },
   {
-    id: "q03", topic: 0,
+    id: "q03", topic: 0, difficulty: "medium",
     prompt: {en: "An IPv4 packet leaves a router on another Ethernet link. What does the router build for that link?", az: "Marşrutlayıcı IPv4 paketini başqa Ethernet bağlantısı ilə ötürür. Həmin bağlantı üçün nə yaradır?"},
     options: [
       option(0, "A new Ethernet frame around the packet", "Paketi daşıyan yeni Ethernet kadrı"),
@@ -51,7 +51,7 @@ const QUESTIONS = [
     explanation: {en: "An Ethernet frame carries a packet across one link. At the next Ethernet hop, the router builds a frame with the appropriate link-layer addresses.", az: "Ethernet kadrı paketi bir bağlantı boyunca daşıyır. Marşrutlayıcı növbəti Ethernet bağlantısı üçün müvafiq kanal ünvanları ilə yeni kadr yaradır."},
   },
   {
-    id: "q04", topic: 0,
+    id: "q04", topic: 0, difficulty: "easy",
     prompt: {en: "Which pair of addresses does an ordinary Ethernet switch look at to learn and forward within a VLAN?", az: "Adi Ethernet kommutatoru bir VLAN daxilində ünvanları öyrənmək və kadrları ötürmək üçün hansı iki ünvana baxır?"},
     options: [
       option(0, "Source IP and destination IP", "Mənbə və təyinat IP ünvanlarına"),
@@ -63,19 +63,19 @@ const QUESTIONS = [
     explanation: {en: "The switch learns which port leads to the source MAC, then looks up the destination MAC to forward the frame.", az: "Kommutator mənbə MAC ünvanını kadrın gəldiyi portla əlaqələndirir. Sonra təyinat MAC ünvanını cədvəldə tapıb kadrı uyğun porta ötürür."},
   },
   {
-    id: "q05", topic: 0,
-    prompt: {en: "A laptop uses 192.168.12.34/27. Which printer is on the same IPv4 subnet?", az: "Noutbukun ünvanı 192.168.12.34/27-dir. Hansı printer onunla eyni IPv4 alt şəbəkəsindədir?"},
+    id: "q05", topic: 0, difficulty: "high",
+    prompt: {en: "A laptop uses 192.168.12.34/27. DHCP reserves addresses 192.168.12.40 through 192.168.12.55. Which address can you assign to a printer on the same subnet outside the DHCP pool?", az: "Noutbukun ünvanı 192.168.12.34/27-dir. 192.168.12.40 ilə 192.168.12.55 arasındakı ünvanlar DHCP üçün ayrılıb. Eyni alt şəbəkədəki printerə DHCP diapazonundan kənar hansı ünvanı verə bilərsiniz?"},
     options: [
       option(0, "192.168.12.30", "192.168.12.30"),
       option(1, "192.168.12.60", "192.168.12.60"),
-      option(2, "192.168.12.64", "192.168.12.64"),
+      option(2, "192.168.12.48", "192.168.12.48"),
       option(3, "192.168.12.95", "192.168.12.95"),
     ],
     answer: 1,
-    explanation: {en: "A /27 splits the last octet into blocks of 32. This subnet spans .32 to .63, with usable host addresses .33 through .62.", az: "/27 prefiksi son okteti 32 ünvanlıq bloklara bölür. Bu alt şəbəkə .32 ilə .63 arasındadır. Cihazlara .33-dən .62-yə qədər ünvanlar verilə bilər."},
+    explanation: {en: "The /27 subnet has usable addresses from .33 through .62. Both .48 and .60 fit, but DHCP reserves .48. That leaves .60 for the printer.", az: "/27 alt şəbəkəsində cihazlara .33-dən .62-yə qədər ünvanlar verilə bilər. Həm .48, həm də .60 bu aralıqdadır. .48 DHCP üçün ayrıldığına görə printerə .60 verilə bilər."},
   },
   {
-    id: "q06", topic: 0,
+    id: "q06", topic: 0, difficulty: "medium",
     prompt: {en: "A host has an on-link route and a default route. Where does it send a packet for an off-subnet website?", az: "Kompüterin yerli şəbəkəyə birbaşa marşrutu və standart marşrutu var. Alt şəbəkədən kənardakı sayta gedən paketi əvvəlcə hara göndərir?"},
     options: [
       option(0, "To its DNS resolver as the next hop", "Növbəti keçid kimi DNS həll edicisinə"),
@@ -87,7 +87,7 @@ const QUESTIONS = [
     explanation: {en: "With no more specific route, the host uses its default gateway. The destination IP still identifies the website.", az: "Daha konkret marşrut olmadıqda kompüter paketi standart şlüzə göndərir. Paketin təyinat IP ünvanı isə saytın ünvanı olaraq qalır."},
   },
   {
-    id: "q07", topic: 0,
+    id: "q07", topic: 0, difficulty: "easy",
     prompt: {en: "A file-transfer app needs an ordered byte stream with lost data retransmitted. Which protocol provides it?", az: "Fayl ötürən tətbiqə baytların ardıcıllıqla çatdırılması və itən məlumatların yenidən göndərilməsi lazımdır. Hansı protokol bunu təmin edir?"},
     options: [
       option(0, "TCP", "TCP"),
@@ -99,7 +99,7 @@ const QUESTIONS = [
     explanation: {en: "TCP tracks sequence numbers and acknowledgments to provide reliable, ordered delivery while the connection is viable.", az: "TCP ardıcıllıq nömrələrini və qəbul təsdiqlərini izləyir. Bağlantı işlək olduğu müddətdə baytların etibarlı şəkildə və düzgün ardıcıllıqla çatdırılmasını təmin edir."},
   },
   {
-    id: "q08", topic: 0,
+    id: "q08", topic: 0, difficulty: "medium",
     prompt: {en: "A voice app sends one UDP datagram per audio chunk. What must the app prepare for?", az: "Səs tətbiqi hər səs parçasını ayrıca UDP dataqramı ilə göndərir. Tətbiq hansı ehtimalı nəzərə almalıdır?"},
     options: [
       option(0, "Every chunk arrives in the original order", "Bütün parçalar göndərildiyi ardıcıllıqla çatır"),
@@ -111,7 +111,7 @@ const QUESTIONS = [
     explanation: {en: "UDP preserves datagram boundaries but does not guarantee delivery or ordering. The app decides how to handle late or missing audio.", az: "UDP dataqramların sərhədlərini saxlayır. Çatdırılmaya və ardıcıllığa zəmanət vermədiyinə görə gecikən və itən səs parçalarını necə emal edəcəyini tətbiq müəyyən edir."},
   },
   {
-    id: "q09", topic: 1,
+    id: "q09", topic: 1, difficulty: "easy",
     prompt: {en: "A laptop sends a small, ordinary DNS query to its resolver. Which destination is typical?", az: "Noutbuk DNS həll edicisinə kiçik, adi DNS sorğusu göndərir. Adətən hansı təyinat portundan istifadə olunur?"},
     options: [
       option(0, "TCP port 22", "TCP port 22"),
@@ -123,19 +123,19 @@ const QUESTIONS = [
     explanation: {en: "A traditional DNS lookup usually starts on UDP port 53. For example, an A record maps a hostname to an IPv4 address.", az: "Adi DNS sorğusu, bir qayda olaraq, UDP port 53 üzərindən göndərilir. Məsələn, A qeydi host adını IPv4 ünvanı ilə əlaqələndirir."},
   },
   {
-    id: "q10", topic: 1,
-    prompt: {en: "A DNS reply has its truncated bit set. How can the resolver retry the same query for a complete reply?", az: "DNS cavabındakı bit cavabın qısaldıldığını göstərir. Tam cavab almaq üçün həll edici həmin sorğunu necə təkrarlaya bilər?"},
+    id: "q10", topic: 1, difficulty: "high",
+    prompt: {en: "Resolvers 192.0.2.53 and 192.0.2.54 answer small DNS queries over UDP. For a larger query, only 192.0.2.53 returns a truncated reply. The firewall currently allows only UDP to either resolver. Which extra outbound rule lets the client retry just that query?", az: "192.0.2.53 və 192.0.2.54 ünvanlı DNS serverləri kiçik sorğulara UDP ilə cavab verir. Daha böyük sorğuya yalnız 192.0.2.53 qısaldılmış cavab qaytarır. Şəbəkə ekranı hər iki serverə yalnız UDP trafikinə icazə verir. Həmin sorğunu təkrar göndərmək üçün hansı əlavə çıxış qaydası kifayətdir?"},
     options: [
-      option(0, "Use TCP port 53", "TCP port 53 üzərindən"),
-      option(1, "Use TCP port 25", "TCP port 25 üzərindən"),
-      option(2, "Use UDP port 68", "UDP port 68 üzərindən"),
-      option(3, "Use UDP port 123", "UDP port 123 üzərindən"),
+      option(0, "TCP 53 → 192.0.2.53", "TCP 53 → 192.0.2.53"),
+      option(1, "TCP 53 → 192.0.2.54", "TCP 53 → 192.0.2.54"),
+      option(2, "UDP 53 → 192.0.2.53", "UDP 53 → 192.0.2.53"),
+      option(3, "UDP 53 → 192.0.2.54", "UDP 53 → 192.0.2.54"),
     ],
     answer: 0,
-    explanation: {en: "Traditional DNS also uses TCP port 53. A client can retry over TCP when the UDP response is truncated.", az: "Ənənəvi DNS həm də TCP port 53 üzərindən işləyir. UDP cavabı qısaldıldıqda müştəri sorğunu TCP ilə təkrarlaya bilər."},
+    explanation: {en: "The truncated reply identifies the resolver that needs a retry. The client can request the full answer from that same resolver on TCP port 53.", az: "Qısaldılmış cavabı 192.0.2.53 qaytarıb. Müştəri tam cavabı həmin DNS serverinin TCP 53 portuna qoşularaq istəyə bilər."},
   },
   {
-    id: "q11", topic: 1,
+    id: "q11", topic: 1, difficulty: "easy",
     prompt: {en: "A new laptop needs an IPv4 lease. Which ports does its initial DHCP discovery use?", az: "Yeni noutbuk IPv4 ünvanını icarəyə götürməlidir. İlkin DHCP axtarış sorğusu hansı portlar arasında göndərilir?"},
     options: [
       option(0, "UDP 67 on the client to 68 on the server", "UDP ilə müştərinin 67-ci portundan serverin 68-ci portuna"),
@@ -147,7 +147,7 @@ const QUESTIONS = [
     explanation: {en: "A DHCPv4 client sends discovery from UDP 68 to UDP 67. A lease can supply an address, subnet mask, gateway, and DNS settings.", az: "DHCPv4 müştərisi axtarış sorğusunu UDP 68 portundan UDP 67 portuna göndərir. Müştəri IP ünvanı ilə yanaşı alt şəbəkə maskasını, şlüzü və DNS parametrlərini də ala bilər."},
   },
   {
-    id: "q12", topic: 1,
+    id: "q12", topic: 1, difficulty: "easy",
     prompt: {en: "A browser opens an http:// lab page using HTTP/1.1 with no explicit port. Where does it connect?", az: "Brauzer laboratoriyanın http:// səhifəsini HTTP/1.1 ilə açır. Ünvanın tərkibində port göstərilməyibsə, brauzer hara qoşulur?"},
     options: [
       option(0, "TCP 443 for TLS", "TLS üçün TCP 443 portuna"),
@@ -159,19 +159,19 @@ const QUESTIONS = [
     explanation: {en: "Plain HTTP defaults to TCP port 80 for HTTP/1.1. It carries web requests and responses without TLS encryption.", az: "HTTP/1.1 ilə adi HTTP bağlantısının standart portu TCP 80-dir. Veb sorğuları və cavabları TLS şifrələməsi olmadan ötürülür."},
   },
   {
-    id: "q13", topic: 1,
-    prompt: {en: "A browser uses HTTP/2 over TLS for a secure website. Which destination and protection are usual?", az: "Brauzer təhlükəsiz sayta TLS üzərindən HTTP/2 ilə qoşulur. Adətən hansı porta qoşulur və bağlantı necə qorunur?"},
+    id: "q13", topic: 1, difficulty: "medium",
+    prompt: {en: "A lab browser opens https://studio.example:8443 using HTTP/2. Which connection should appear in its log?", az: "Laboratoriyada brauzer https://studio.example:8443 ünvanını HTTP/2 ilə açır. Bağlantı jurnalında hansı qeyd görünməlidir?"},
     options: [
-      option(0, "UDP 443 with QUIC protection", "QUIC qoruması ilə UDP 443"),
-      option(1, "TCP 80 with TLS protection", "TLS qoruması ilə TCP 80"),
-      option(2, "TCP 443 with TLS protection", "TLS qoruması ilə TCP 443"),
-      option(3, "TCP 22 with SSH protection", "SSH qoruması ilə TCP 22"),
+      option(0, "UDP 8443 with QUIC", "QUIC ilə UDP 8443"),
+      option(1, "TCP 443 with TLS", "TLS ilə TCP 443"),
+      option(2, "TCP 8443 with TLS", "TLS ilə TCP 8443"),
+      option(3, "TCP 8443 with cleartext HTTP", "Şifrələnməmiş HTTP ilə TCP 8443"),
     ],
     answer: 2,
-    explanation: {en: "HTTPS with HTTP/2 normally uses TLS over TCP 443. TLS protects the connection to the authenticated endpoint. HTTP/3 uses QUIC over UDP instead.", az: "HTTP/2 ilə HTTPS bağlantısında TLS adətən TCP 443 üzərindən işləyir. TLS kimliyi təsdiqlənmiş tərəflə bağlantını qoruyur. HTTP/3 isə UDP üzərindən QUIC istifadə edir."},
+    explanation: {en: "The port in the URL overrides the HTTPS default of 443. The browser still uses TLS over TCP for this HTTP/2 connection.", az: "Ünvanda 8443 göstərildiyi üçün brauzer standart 443 portu əvəzinə həmin porta qoşulur. Bu HTTP/2 bağlantısında yenə də TCP üzərindən TLS işləyir."},
   },
   {
-    id: "q14", topic: 1,
+    id: "q14", topic: 1, difficulty: "easy",
     prompt: {en: "An administrator needs an encrypted terminal on a Linux server. Which service normally provides it?", az: "İnzibatçıya Linux serverində şifrələnmiş terminal seansı lazımdır. Bunu adətən hansı xidmət təmin edir?"},
     options: [
       option(0, "SSH over TCP 22", "TCP 22 üzərindən SSH"),
@@ -183,7 +183,7 @@ const QUESTIONS = [
     explanation: {en: "SSH provides an encrypted remote shell on TCP port 22 by default. Checking the server’s host key helps verify its identity.", az: "SSH standart olaraq TCP port 22 üzərindən şifrələnmiş uzaq terminal seansı yaradır. Serverin host açarını yoxlamaq onun kimliyini təsdiqləməyə kömək edir."},
   },
   {
-    id: "q15", topic: 1,
+    id: "q15", topic: 1, difficulty: "easy",
     prompt: {en: "A client uses classic FTP. Which connection carries commands such as changing directories?", az: "Müştəri klassik FTP-dən istifadə edir. Qovluğu dəyişmək kimi əmrlər hansı bağlantı ilə göndərilir?"},
     options: [
       option(0, "The passive data connection", "Passiv məlumat bağlantısı ilə"),
@@ -195,19 +195,19 @@ const QUESTIONS = [
     explanation: {en: "Classic FTP uses TCP 21 for control commands and a separate data connection for file contents and listings. Plain FTP does not encrypt credentials.", az: "Klassik FTP idarəetmə əmrlərini TCP 21 üzərindən göndərir. Fayllar və qovluq siyahıları ayrıca məlumat bağlantısı ilə ötürülür. Adi FTP giriş məlumatlarını şifrələmir."},
   },
   {
-    id: "q16", topic: 1,
-    prompt: {en: "One mail server delivers a message directly to another domain’s mail server. Which service does it normally contact?", az: "Poçt serveri məktubu birbaşa başqa domenin poçt serverinə çatdırır. Adətən hansı xidmətə qoşulur?"},
+    id: "q16", topic: 1, difficulty: "high",
+    prompt: {en: "A mail client connects to its usual submission service on TCP 587 and receives “message accepted.” The sending server then times out connecting to the recipient’s mail server on TCP 25. Which part of delivery succeeded?", az: "Poçt proqramı TCP 587 portunda məktub göndərmə xidmətinə qoşulur və «məktub qəbul edildi» cavabını alır. Sonra göndərən server qarşı tərəfin poçt serverinin TCP 25 portuna vaxtında qoşula bilmir. Məktubun çatdırılmasının hansı mərhələsi uğurla başa çatıb?"},
     options: [
-      option(0, "IMAP on TCP 143", "TCP 143 üzərindən IMAP"),
-      option(1, "SMTP on TCP 25", "TCP 25 üzərindən SMTP"),
-      option(2, "POP3 on TCP 110", "TCP 110 üzərindən POP3"),
-      option(3, "Message submission on TCP 587", "TCP 587 üzərindən məktub göndərmə xidməti"),
+      option(0, "Both submission and delivery to the recipient’s server", "Həm məktubun təqdim edilməsi, həm də qarşı tərəfin serverinə çatdırılması"),
+      option(1, "Submission to the sending server only", "Yalnız məktubun göndərən serverə təqdim edilməsi"),
+      option(2, "Delivery between the two servers only", "Yalnız məktubun iki server arasında ötürülməsi"),
+      option(3, "Neither submission nor server-to-server delivery", "Məktub nə göndərən serverə təqdim edilib, nə də qarşı tərəfin serverinə çatdırılıb"),
     ],
     answer: 1,
-    explanation: {en: "Mail servers use SMTP on TCP 25 for inter-server delivery. Port 587 usually serves clients submitting outgoing mail.", az: "Poçt serverləri məktubları bir-birinə TCP 25 üzərindən SMTP ilə çatdırır. 587-ci portdan isə adətən müştərilər çıxan məktubu serverə təqdim etmək üçün istifadə edirlər."},
+    explanation: {en: "The acceptance on port 587 confirms that the sending server took the message. The timeout on port 25 occurred on the next leg, when that server tried to deliver it to the recipient’s server.", az: "587-ci portdan gələn təsdiq göndərən serverin məktubu qəbul etdiyini göstərir. Gözləmə müddəti sonrakı mərhələdə, server məktubu qarşı tərəfin serverinə çatdırmaq üçün 25-ci porta qoşulanda bitib."},
   },
   {
-    id: "q17", topic: 1,
+    id: "q17", topic: 1, difficulty: "medium",
     prompt: {en: "Two lab machines disagree about the time of an event. Which service normally synchronizes their clocks?", az: "Laboratoriyadakı iki kompüter eyni hadisə üçün fərqli vaxt göstərir. Onların saatlarını adətən hansı xidmət sinxronlaşdırır?"},
     options: [
       option(0, "DNS on UDP 53", "UDP 53 üzərindən DNS"),
@@ -219,7 +219,7 @@ const QUESTIONS = [
     explanation: {en: "NTP clients query a time server on UDP 123. Synchronized clocks make timestamps from different machines easier to compare.", az: "NTP müştəriləri vaxt serverinə UDP 123 üzərindən sorğu göndərir. Saatlar sinxron olduqda müxtəlif cihazlardakı vaxt qeydlərini müqayisə etmək asanlaşır."},
   },
   {
-    id: "q18", topic: 1,
+    id: "q18", topic: 1, difficulty: "easy",
     prompt: {en: "A capture shows an IPv4 ICMP Echo Request. Why is there no TCP or UDP destination port?", az: "Trafik qeydində IPv4 üzərindən ICMP Echo Request görünür. Niyə burada TCP və ya UDP təyinat portu yoxdur?"},
     options: [
       option(0, "ICMP is carried directly by IP and uses message types and codes", "ICMP birbaşa IP ilə daşınır və mesaj növləri ilə kodlarından istifadə edir"),
@@ -231,7 +231,7 @@ const QUESTIONS = [
     explanation: {en: "ICMP is a network-layer control protocol. An Echo Request has an ICMP type and code. TCP and UDP ports belong to different protocols.", az: "ICMP şəbəkə səviyyəsinin idarəetmə protokoludur. Echo Request mesajında ICMP növü və kodu göstərilir. TCP və UDP portları isə başqa protokollara aiddir."},
   },
   {
-    id: "q19", topic: 2,
+    id: "q19", topic: 2, difficulty: "easy",
     prompt: {en: "A workstation sends a frame to a known printer MAC on the same VLAN. Which device forwards it to the learned port?", az: "İş stansiyası eyni VLAN daxilindəki printerin məlum MAC ünvanına kadr göndərir. Kadrı həmin ünvana uyğun porta hansı cihaz ötürür?"},
     options: [
       option(0, "A repeater hub", "Təkrarlayıcı konsentrator"),
@@ -243,19 +243,19 @@ const QUESTIONS = [
     explanation: {en: "A switch uses its MAC address table to send a known unicast frame toward the printer’s port.", az: "Kommutator təyinat MAC ünvanını cədvəlində tapır və tək ünvana göndərilən kadrı printerə aparan porta ötürür."},
   },
   {
-    id: "q20", topic: 2,
-    prompt: {en: "A school connects its 10.1.0.0/24 lab to a different IP subnet. Which device normally acts as the next hop?", az: "Məktəb 10.1.0.0/24 laboratoriya şəbəkəsini başqa bir IP alt şəbəkəsinə qoşur. Adətən hansı cihaz növbəti keçid rolunu oynayır?"},
+    id: "q20", topic: 2, difficulty: "high",
+    prompt: {en: "A PC at 10.1.0.20/24 sends one job to printer A at 10.1.0.90 and another to printer B at 10.1.1.90. Both printers use /24. Which jobs need a router?", az: "10.1.0.20/24 ünvanlı kompüter 10.1.0.90 ünvanındakı A printerinə və 10.1.1.90 ünvanındakı B printerinə ayrı-ayrılıqda çap tapşırığı göndərir. Hər iki printerin prefiksi /24-dür. Hansı tapşırıq üçün marşrutlayıcı lazımdır?"},
     options: [
-      option(0, "An unmanaged Layer 2 switch", "İdarə olunmayan 2-ci səviyyə kommutatoru"),
-      option(1, "A router", "Marşrutlayıcı"),
-      option(2, "An Ethernet hub", "Ethernet konsentratoru"),
-      option(3, "A standalone wireless bridge", "Ayrıca simsiz körpü"),
+      option(0, "A only", "Yalnız A üçün"),
+      option(1, "B only", "Yalnız B üçün"),
+      option(2, "Both A and B", "Həm A, həm də B üçün"),
+      option(3, "Neither A nor B", "Heç biri üçün"),
     ],
     answer: 1,
-    explanation: {en: "A router forwards packets between IP networks. A multilayer switch with routing enabled can perform the same role.", az: "Marşrutlayıcı paketləri IP şəbəkələri arasında ötürür. Marşrutlaşdırma funksiyası aktiv olan çoxsəviyyəli kommutator da bu işi görə bilər."},
+    explanation: {en: "With /24, the first three octets identify the subnet. A shares the PC’s subnet and can receive the job through a switch. B is on 10.1.1.0/24, so its job must cross a router.", az: "/24 prefiksində ilk üç oktet alt şəbəkəni göstərir. A printeri kompüterlə eyni alt şəbəkədədir və tapşırığı kommutator vasitəsilə ala bilər. B printeri 10.1.1.0/24 şəbəkəsindədir, ona görə də həmin tapşırıq marşrutlayıcıdan keçməlidir."},
   },
   {
-    id: "q21", topic: 2,
+    id: "q21", topic: 2, difficulty: "easy",
     prompt: {en: "The wired LAN works. Which device can bridge students’ Wi-Fi laptops onto that LAN?", az: "Simli LAN işləyir. Tələbələrin Wi-Fi ilə qoşulan noutbuklarını həmin LAN-a körpü kimi hansı cihaz birləşdirə bilər?"},
     options: [
       option(0, "A wireless access point", "Simsiz giriş nöqtəsi"),
@@ -267,7 +267,7 @@ const QUESTIONS = [
     explanation: {en: "An access point provides an 802.11 wireless link and bridges associated clients into the configured LAN or VLAN.", az: "Giriş nöqtəsi 802.11 simsiz bağlantısını təmin edir və ona qoşulan müştəriləri təyin edilmiş LAN və ya VLAN-a birləşdirir."},
   },
   {
-    id: "q22", topic: 2,
+    id: "q22", topic: 2, difficulty: "medium",
     prompt: {en: "The lab should accept replies to outbound connections but reject unsolicited inbound sessions. Which device tracks that state?", az: "Laboratoriya şəbəkəsi çıxan bağlantıların cavablarını qəbul etməli, kənardan başladılan gözlənilməz seansları isə rədd etməlidir. Hansı cihaz bağlantıların vəziyyətini izləyir?"},
     options: [
       option(0, "An unmanaged switch", "İdarə olunmayan kommutator"),
@@ -279,7 +279,7 @@ const QUESTIONS = [
     explanation: {en: "A stateful firewall records connection state and applies policy to new traffic and return traffic.", az: "Bu tip şəbəkə ekranı bağlantıların vəziyyətini yadda saxlayır. Beləliklə, yeni trafikə və mövcud bağlantı üzrə gələn cavablara uyğun qaydaları tətbiq edə bilir."},
   },
   {
-    id: "q23", topic: 2,
+    id: "q23", topic: 2, difficulty: "easy",
     prompt: {en: "An old device repeats incoming Ethernet signals out every other port and never learns MAC addresses. What is it?", az: "Köhnə cihaz daxil olan Ethernet siqnalını digər bütün portlara ötürür və MAC ünvanlarını öyrənmir. Bu hansı cihazdır?"},
     options: [
       option(0, "A bridge", "Körpü"),
@@ -291,7 +291,7 @@ const QUESTIONS = [
     explanation: {en: "A hub is a physical-layer repeater. Its ports share a collision domain, so attached hosts receive repeated signals.", az: "Konsentrator fiziki səviyyədə siqnalı təkrarlayır. Portları eyni toqquşma sahəsini paylaşdığı üçün qoşulmuş cihazlar təkrarlanan siqnalı alırlar."},
   },
   {
-    id: "q24", topic: 2,
+    id: "q24", topic: 2, difficulty: "medium",
     prompt: {en: "A desktop has no Ethernet port. Which component gives the operating system a wired network interface?", az: "Masaüstü kompüterdə Ethernet portu yoxdur. Əməliyyat sisteminə simli şəbəkə interfeysini hansı qurğu əlavə edir?"},
     options: [
       option(0, "A patch panel", "Şəbəkə paylama paneli"),
@@ -303,7 +303,7 @@ const QUESTIONS = [
     explanation: {en: "A network interface card or adapter connects the host to the link. The operating system can then configure the interface and assign addresses.", az: "Şəbəkə kartı və ya adapteri kompüteri rabitə xəttinə qoşur. Bundan sonra əməliyyat sistemi interfeysi sazlayıb ona ünvan təyin edə bilir."},
   },
   {
-    id: "q25", topic: 3,
+    id: "q25", topic: 3, difficulty: "easy",
     prompt: {en: "Several authorized access points advertise the same name, Studio-Guest. What does that name represent?", az: "Bir neçə icazəli giriş nöqtəsi eyni Studio-Guest adını yayımlayır. Bu ad nəyi bildirir?"},
     options: [
       option(0, "The SSID", "SSID-ni"),
@@ -315,7 +315,7 @@ const QUESTIONS = [
     explanation: {en: "The SSID is the wireless network name. Multiple access points can advertise it so clients can roam.", az: "SSID simsiz şəbəkənin adıdır. Müştərilərin bir giriş nöqtəsindən digərinə keçə bilməsi üçün bir neçə nöqtə eyni SSID-ni yayımlaya bilər."},
   },
   {
-    id: "q26", topic: 3,
+    id: "q26", topic: 3, difficulty: "medium",
     prompt: {en: "Two radios advertise the same SSID on the same channel. Which field distinguishes their individual infrastructure basic service sets?", az: "İki radio eyni kanalda eyni SSID-ni yayımlayır. İnfrastruktur rejimində onların ayrı-ayrı baza xidmət dəstlərini hansı sahə fərqləndirir?"},
     options: [
       option(0, "Their common network prefix", "Ortaq şəbəkə prefiksi"),
@@ -327,7 +327,7 @@ const QUESTIONS = [
     explanation: {en: "An infrastructure BSSID is a MAC-format identifier for a basic service set. One physical access point can provide multiple BSSIDs.", az: "İnfrastruktur rejimində BSSID hər bir baza xidmət dəstini MAC ünvanı formatında tanıdır. Bir fiziki giriş nöqtəsi bir neçə BSSID təqdim edə bilər."},
   },
   {
-    id: "q27", topic: 3,
+    id: "q27", topic: 3, difficulty: "medium",
     prompt: {en: "A legacy lab supports WPA2-Personal with AES-CCMP. Which configuration best protects the wireless link?", az: "Köhnə laboratoriya avadanlığı AES-CCMP ilə WPA2-Personal rejimini dəstəkləyir. Simsiz bağlantını hansı sazlama daha yaxşı qoruyur?"},
     options: [
       option(0, "WEP with a newly generated key", "Yeni yaradılmış açarla WEP"),
@@ -339,7 +339,7 @@ const QUESTIONS = [
     explanation: {en: "CCMP provides link encryption and integrity. A strong unique passphrase makes guessing the WPA2-Personal shared secret harder.", az: "CCMP kanal səviyyəsində şifrələməni və məlumatın bütövlüyünü təmin edir. Güclü və unikal parol WPA2-Personal şəbəkəsinin ortaq sirrini təxmin etməyi çətinləşdirir."},
   },
   {
-    id: "q28", topic: 3,
+    id: "q28", topic: 3, difficulty: "easy",
     prompt: {en: "A new WLAN requires WPA3-Personal only. Which mechanism authenticates peers using the network password?", az: "Yeni WLAN yalnız WPA3-Personal rejiminə icazə verir. Hansı mexanizm tərəflərin kimliyini şəbəkə parolu ilə təsdiqləyir?"},
     options: [
       option(0, "WPS PIN enrollment", "WPS PIN ilə qeydiyyat"),
@@ -351,7 +351,7 @@ const QUESTIONS = [
     explanation: {en: "WPA3-Personal uses SAE. It resists offline password guessing from a passively recorded handshake.", az: "WPA3-Personal SAE-dən istifadə edir. Bu mexanizm bağlantının qurulmasını passiv şəkildə qeydə alan şəxsin sonradan şəbəkəyə qoşulmadan parol variantlarını yoxlamasına qarşı dayanıqlıdır."},
   },
   {
-    id: "q29", topic: 3,
+    id: "q29", topic: 3, difficulty: "medium",
     prompt: {en: "On a guest SSID, two visitors on the same access point should reach the internet but not contact each other directly. Which setting fits?", az: "Qonaq şəbəkəsində eyni giriş nöqtəsinə qoşulan iki istifadəçi internetə çıxa bilməli, amma bir-biri ilə birbaşa əlaqə qurmamalıdır. Hansı sazlama uyğundur?"},
     options: [
       option(0, "Wireless client isolation", "Simsiz müştərilərin bir-birindən təcrid edilməsi"),
@@ -363,19 +363,19 @@ const QUESTIONS = [
     explanation: {en: "Client isolation restricts direct traffic between wireless clients. Separate VLAN and firewall policy can also restrict access to internal networks.", az: "Müştərilərin təcrid edilməsi eyni giriş nöqtəsinə qoşulan cihazlar arasındakı birbaşa trafiki məhdudlaşdırır. Ayrı VLAN və şəbəkə ekranı qaydaları daxili şəbəkələrə çıxışı da məhdudlaşdıra bilər."},
   },
   {
-    id: "q30", topic: 3,
-    prompt: {en: "The school’s secured SSID appears a second time as an open network asking for school credentials. What is the safest response?", az: "Məktəbin qorunan şəbəkəsi ilə eyni SSID-ni daşıyan açıq şəbəkə görünür və məktəb hesabınızın giriş məlumatlarını istəyir. Ən təhlükəsiz addım hansıdır?"},
+    id: "q30", topic: 3, difficulty: "high",
+    prompt: {en: "IT lists two approved access points for Studio: their BSSIDs end in :11 and :22, and both must use WPA2-Enterprise. Which observed radio matches both checks?", az: "İT şöbəsinin siyahısında Studio şəbəkəsi üçün iki giriş nöqtəsi var. Onların BSSID-ləri :11 və :22 ilə bitir və hər ikisi WPA2-Enterprise istifadə etməlidir. Müşahidə olunan hansı radio hər iki şərtə uyğundur?"},
     options: [
-      option(0, "Join whichever has the stronger radio signal", "Siqnalı daha güclü olan şəbəkəyə qoşulmaq"),
-      option(1, "Use the open version if its SSID is spelled correctly", "SSID eyni yazılıbsa, açıq şəbəkədən istifadə etmək"),
-      option(2, "Disconnect and verify the approved network settings with IT", "Bağlantını kəsib təsdiqlənmiş şəbəkə parametrlərini İT şöbəsi ilə dəqiqləşdirmək"),
-      option(3, "Trust the portal if it displays the school’s logo", "Məktəbin loqosu görünürsə, portala etibar etmək"),
+      option(0, "Studio · :11 · open", "Studio · :11 · açıq"),
+      option(1, "Studio · :33 · WPA2-Enterprise", "Studio · :33 · WPA2-Enterprise"),
+      option(2, "Studio · :22 · WPA2-Enterprise", "Studio · :22 · WPA2-Enterprise"),
+      option(3, "Studio · :44 · open", "Studio · :44 · açıq"),
     ],
     answer: 2,
-    explanation: {en: "An evil twin can copy a network name and branding. Verify the expected security profile through a trusted channel before entering credentials.", az: "Saxta giriş nöqtəsi şəbəkənin adını və görünüşünü təqlid edə bilər. Giriş məlumatlarını yazmazdan əvvəl gözlənilən təhlükəsizlik parametrlərini etibarlı kanal vasitəsilə dəqiqləşdirin."},
+    explanation: {en: "Only :22 has both a listed BSSID ending and the required security mode. The :11 radio is open, and :33 is absent from the inventory. Clients should also validate the authentication server’s certificate.", az: "Yalnız :22 həm siyahıdakı BSSID sonluğuna, həm də tələb olunan təhlükəsizlik rejiminə uyğundur. :11 açıqdır, :33 isə siyahıda yoxdur. Müştərilər autentifikasiya serverinin sertifikatını da yoxlamalıdır."},
   },
   {
-    id: "q31", topic: 3,
+    id: "q31", topic: 3, difficulty: "medium",
     prompt: {en: "A classroom capture shows forged deauthentication frames disrupting associated clients. Which feature helps reject those frames?", az: "Dərs zamanı qeydə alınmış trafikdə saxta deautentifikasiya kadrlarının qoşulmuş müştərilərin əlaqəsini kəsdiyi görünür. Hansı funksiya belə kadrların rədd edilməsinə kömək edir?"},
     options: [
       option(0, "SSID hiding", "SSID-nin gizlədilməsi"),
@@ -387,7 +387,7 @@ const QUESTIONS = [
     explanation: {en: "Negotiated PMF authenticates robust management frames, including deauthentication frames after association. It does not prevent radio interference.", az: "Tərəflər PMF istifadəsini razılaşdırdıqda qorunan idarəetmə kadrlarının həqiqiliyini yoxlayırlar. Qoşulmadan sonra göndərilən deautentifikasiya kadrları da buraya daxildir. PMF radio maneələrinin qarşısını almır."},
   },
   {
-    id: "q32", topic: 4,
+    id: "q32", topic: 4, difficulty: "easy",
     prompt: {en: "A laptop knows a local printer’s IPv4 address but has no neighbor entry. What does an ARP request ask?", az: "Noutbuk yerli printerin IPv4 ünvanını bilir, amma qonşular cədvəlində ona aid qeyd yoxdur. ARP sorğusu nəyi soruşur?"},
     options: [
       option(0, "Which DNS name points to this printer?", "Hansı DNS adı bu printerə uyğundur?"),
@@ -399,19 +399,20 @@ const QUESTIONS = [
     explanation: {en: "On Ethernet, the laptop broadcasts an ARP request on the local link. The host that owns the IPv4 address normally replies with its MAC address.", az: "Noutbuk Ethernet üzərindən yerli şəbəkəyə genişyayımlı ARP sorğusu göndərir. Adətən həmin IPv4 ünvanına sahib cihaz öz MAC ünvanı ilə cavab verir."},
   },
   {
-    id: "q33", topic: 4,
-    prompt: {en: "A host sends traffic to a remote IPv4 server through its Ethernet gateway. Whose MAC address goes in the outgoing frame?", az: "Kompüter uzaq IPv4 serverinə trafiki Ethernet şlüzü vasitəsilə göndərir. Çıxan kadrın təyinat sahəsində hansı interfeysin MAC ünvanı yazılır?"},
+    id: "q33", topic: 4, difficulty: "high",
+    prompt: {en: "A laptop at 10.4.0.20/24 sends a packet to 10.8.0.9. Its only routes are the local subnet and a default via 10.4.0.1. Which destination MAC goes in the first Ethernet frame?", az: "10.4.0.20/24 ünvanlı noutbuk 10.8.0.9 ünvanına paket göndərir. Yalnız yerli alt şəbəkəyə marşrutu və 10.4.0.1 şlüzündən keçən standart marşrutu var. İlk Ethernet kadrının təyinat MAC ünvanı hansıdır?"},
     options: [
-      option(0, "The gateway’s local interface", "Şlüzün yerli interfeysinin"),
-      option(1, "The remote server’s interface", "Uzaq serverin interfeysinin"),
-      option(2, "The local DNS resolver’s interface", "Yerli DNS həll edicisinin interfeysinin"),
-      option(3, "The final router at the server’s site", "Server tərəfdəki son marşrutlayıcının interfeysinin"),
+      option(0, "02:00:00:00:00:ab", "02:00:00:00:00:ab"),
+      option(1, "02:00:00:00:00:cd", "02:00:00:00:00:cd"),
+      option(2, "02:00:00:00:00:ef", "02:00:00:00:00:ef"),
+      option(3, "ff:ff:ff:ff:ff:ff", "ff:ff:ff:ff:ff:ff"),
     ],
     answer: 0,
-    explanation: {en: "The Ethernet destination is the next hop on this link. The IP destination remains the remote server.", az: "Ethernet kadrının təyinatı həmin bağlantıdakı növbəti keçiddir. IP paketinin təyinatı isə uzaq server olaraq qalır."},
+    explanation: {en: "10.8.0.9 is outside the laptop’s /24, so the next hop is 10.4.0.1. The neighbor table maps that gateway to the MAC ending in :ab.", az: "10.8.0.9 noutbukun /24 alt şəbəkəsindən kənardadır. Buna görə növbəti keçid 10.4.0.1 şlüzüdür. Qonşu cədvəlində bu şlüzə :ab ilə bitən MAC ünvanı uyğundur."},
+    sample: "$ ip neigh\n10.4.0.9 dev eth0 lladdr 02:00:00:00:00:cd REACHABLE\n10.4.0.1 dev eth0 lladdr 02:00:00:00:00:ab REACHABLE\n10.4.0.8 dev eth0 lladdr 02:00:00:00:00:ef REACHABLE",
   },
   {
-    id: "q34", topic: 4,
+    id: "q34", topic: 4, difficulty: "medium",
     prompt: {en: "What does this neighbor entry tell you about the local host’s cache?", az: "Qonşular cədvəlindəki bu qeyd yerli kompüterin keşində nə saxlandığını göstərir?"},
     options: [
       option(0, "The gateway has opened an SSH listener", "Şlüzdə SSH bağlantılarını qəbul edən xidmət açılıb"),
@@ -424,33 +425,33 @@ const QUESTIONS = [
     sample: "$ ip neigh\n10.4.0.1 dev eth0 lladdr 02:10:44:00:00:01 REACHABLE",
   },
   {
-    id: "q35", topic: 4,
-    prompt: {en: "Two different MAC addresses repeatedly claim the gateway IP. What should you check before concluding ARP spoofing occurred?", az: "İki fərqli MAC ünvanı təkrarən eyni şlüz IP ünvanına sahib olduğunu bildirir. Bunun ARP saxtalaşdırması olduğuna qərar verməzdən əvvəl nəyi yoxlamaq lazımdır?"},
+    id: "q35", topic: 4, difficulty: "high",
+    prompt: {en: "The gateway normally uses MAC A. During maintenance from 10:00 to 10:15, the approved backup uses MAC B instead. Which ARP observation conflicts with that schedule?", az: "Şlüz adətən A MAC ünvanından istifadə edir. Saat 10:00-dan 10:15-dək texniki xidmət zamanı təsdiqlənmiş ehtiyat şlüz onun yerinə B MAC ünvanından istifadə edir. Hansı ARP müşahidəsi bu cədvələ uyğun gəlmir?"},
     options: [
-      option(0, "Whether the DNS TTL expired", "DNS qeydinin TTL müddətinin bitib-bitmədiyini"),
-      option(1, "The documented gateway MACs and any authorized failover", "Şlüzün sənədləşdirilmiş MAC ünvanlarını və ehtiyat şlüzə keçidin nəzərdə tutulub-tutulmadığını"),
-      option(2, "Whether HTTPS is using port 443", "HTTPS-in 443-cü portdan istifadə edib-etmədiyini"),
-      option(3, "The default lease length of wireless clients", "Simsiz müştərilər üçün standart icarə müddətini"),
+      option(0, "09:55 · MAC A", "09:55 · MAC A"),
+      option(1, "09:58 · MAC B", "09:58 · MAC B"),
+      option(2, "10:05 · MAC B", "10:05 · MAC B"),
+      option(3, "10:20 · MAC A", "10:20 · MAC A"),
     ],
     answer: 1,
-    explanation: {en: "Conflicting claims warrant investigation. Compare them with trusted device inventory and failover or maintenance records to distinguish a legitimate change.", az: "Ziddiyyətli məlumatlar araşdırılmalıdır. Dəyişikliyin qanuni olub-olmadığını müəyyən etmək üçün onları etibarlı cihaz siyahısı, ehtiyat şlüzə keçid və texniki xidmət qeydləri ilə müqayisə edin."},
+    explanation: {en: "At 09:58 the gateway IP was associated with MAC B before the backup was scheduled to take over. That observation warrants investigation. The other three mappings agree with the schedule.", az: "Saat 09:58-də, ehtiyat şlüzün işə düşməsi üçün nəzərdə tutulan vaxtdan əvvəl, şlüzün IP ünvanı B MAC ünvanı ilə əlaqələndirilib. Bu müşahidə araşdırılmalıdır. Digər üç qeyd cədvələ uyğundur."},
   },
   {
-    id: "q36", topic: 4,
+    id: "q36", topic: 4, difficulty: "medium",
     type: "command",
     prompt: {en: "Use tcpdump to observe only ARP traffic on the default capture interface. Include Ethernet headers and disable name resolution.", az: "Standart trafik izləmə interfeysində yalnız ARP trafikini müşahidə etmək üçün tcpdump əmrini yazın. Ethernet başlıqlarını göstərin və ünvanların adlara çevrilməsini söndürün."},
     answer: "tcpdump -n -e arp",
     explanation: {en: "The arp filter selects ARP frames. The -e flag prints Ethernet headers and -n keeps addresses numeric.", az: "arp filtri ARP kadrlarını seçir. -e parametri Ethernet başlıqlarını göstərir, -n isə ünvanları rəqəm şəklində saxlayır."},
   },
   {
-    id: "q37", topic: 4,
+    id: "q37", topic: 4, difficulty: "easy",
     type: "command",
     prompt: {en: "Display the Linux kernel’s current neighbor cache so you can inspect local IP-to-MAC mappings.", az: "Yerli IP ünvanlarının hansı MAC ünvanlarına uyğun olduğunu yoxlamaq üçün Linux nüvəsinin cari qonşu keşini göstərən əmri yazın."},
     answer: "ip neigh",
     explanation: {en: "The neighbor cache lists known link-layer addresses and their reachability state on each interface.", az: "Qonşu keşində hər interfeys üçün məlum kanal səviyyəsi ünvanları və həmin qonşuların əlçatanlıq vəziyyəti göstərilir."},
   },
   {
-    id: "q38", topic: 5,
+    id: "q38", topic: 5, difficulty: "medium",
     prompt: {en: "A WireGuard client sends an IP packet through its tunnel. What would a capture on the café Wi-Fi normally show?", az: "WireGuard müştərisi IP paketini tuneldən göndərir. Kafenin Wi-Fi şəbəkəsində qeydə alınan trafikdə adətən nə görünür?"},
     options: [
       option(0, "The inner TCP connection with no outer transport", "Xarici nəqliyyat protokolu olmadan daxili TCP bağlantısı"),
@@ -462,19 +463,19 @@ const QUESTIONS = [
     explanation: {en: "WireGuard encapsulates its protected packets in UDP. Observers can still see the outer peer addresses and traffic timing.", az: "WireGuard qoruduğu paketləri UDP daxilində daşıyır. Müşahidəçi tərəflərin xarici ünvanlarını və trafikin nə vaxt ötürüldüyünü yenə də görə bilər."},
   },
   {
-    id: "q39", topic: 5,
-    prompt: {en: "An OpenVPN profile uses a TLS control channel and specifies UDP. What does that mean for this connection?", az: "OpenVPN profilində TLS idarəetmə kanalı və nəqliyyat protokolu kimi UDP göstərilib. Bu, bağlantı üçün nə deməkdir?"},
+    id: "q39", topic: 5, difficulty: "high",
+    prompt: {en: "An OpenVPN profile sends tunnel traffic over UDP to port 1194. Inside the tunnel a browser opens an HTTPS connection over TCP to port 443. Which destination ports would you see for the outgoing traffic on the Wi-Fi interface and on the tunnel interface?", az: "OpenVPN profili tunel trafikini UDP ilə 1194-cü porta göndərir. Tunelin daxilində brauzer TCP ilə 443-cü porta HTTPS bağlantısı açır. Çıxan trafikin təyinat portları Wi-Fi və tunel interfeyslərində necə görünər?"},
     options: [
-      option(0, "TLS requires the profile to switch to TCP", "TLS profilin TCP-yə keçməsini tələb edir"),
-      option(1, "OpenVPN can authenticate peers with TLS and carry tunnel traffic over UDP", "OpenVPN tərəflərin kimliyini TLS ilə təsdiqləyib tunel trafikini UDP ilə daşıya bilər"),
-      option(2, "Only the initial DNS lookup can use UDP", "Yalnız ilkin DNS sorğusu UDP ilə göndərilə bilər"),
-      option(3, "Application traffic inside the tunnel must also use UDP", "Tuneldəki tətbiq trafiki də mütləq UDP istifadə etməlidir"),
+      option(0, "Wi-Fi: TCP 443 · VPN: UDP 1194", "Wi-Fi: TCP 443 · VPN: UDP 1194"),
+      option(1, "Wi-Fi: UDP 1194 · VPN: TCP 443", "Wi-Fi: UDP 1194 · VPN: TCP 443"),
+      option(2, "Wi-Fi: UDP 1194 · VPN: UDP 1194", "Wi-Fi: UDP 1194 · VPN: UDP 1194"),
+      option(3, "Wi-Fi: TCP 443 · VPN: TCP 443", "Wi-Fi: TCP 443 · VPN: TCP 443"),
     ],
     answer: 1,
-    explanation: {en: "OpenVPN supports UDP or TCP as its outer transport. TLS-mode sessions use a control channel to authenticate and negotiate data-channel keys.", az: "OpenVPN xarici nəqliyyat protokolu kimi həm UDP, həm də TCP ilə işləyir. TLS rejimində tərəflərin kimliyini təsdiqləmək və məlumat kanalının açarlarını razılaşdırmaq üçün idarəetmə kanalından istifadə olunur."},
+    explanation: {en: "The Wi-Fi capture sees OpenVPN’s outer UDP packets to port 1194. The tunnel interface sees the browser’s original TCP packets to port 443 before OpenVPN wraps them.", az: "Wi-Fi interfeysində OpenVPN-in 1194-cü porta göndərdiyi xarici UDP paketləri görünür. Tunel interfeysində isə brauzerin 443-cü porta göndərdiyi ilkin TCP paketləri OpenVPN onları tunel paketlərinə yerləşdirməzdən əvvəl görünür."},
   },
   {
-    id: "q40", topic: 5,
+    id: "q40", topic: 5, difficulty: "easy",
     prompt: {en: "Two office gateways use IPsec ESP tunnel mode with encryption. What is protected between the gateways?", az: "İki ofisin şlüzləri şifrələmə ilə IPsec ESP tunel rejimindən istifadə edir. Şlüzlər arasında nə qorunur?"},
     options: [
       option(0, "Only the inner TCP header", "Yalnız daxili TCP başlığı"),
@@ -486,7 +487,7 @@ const QUESTIONS = [
     explanation: {en: "Tunnel mode encapsulates the original IP packet. A new outer IP header remains visible so the protected packet can reach the other gateway.", az: "Tunel rejimi ilkin IP paketini bütövlükdə başqa paketin daxilinə yerləşdirir. Yeni xarici IP başlığı görünən qalır ki, qorunan paket tunelin digər ucundakı şlüzə çata bilsin."},
   },
   {
-    id: "q41", topic: 5,
+    id: "q41", topic: 5, difficulty: "easy",
     prompt: {en: "Before two IPsec gateways exchange protected user traffic, what does IKEv2 normally do?", az: "İki IPsec şlüzü qorunan istifadəçi trafikini mübadilə etməzdən əvvəl IKEv2 adətən nə edir?"},
     options: [
       option(0, "Authenticate peers and negotiate security associations and keys", "Tərəflərin kimliyini təsdiqləyir, təhlükəsizlik assosiasiyalarını və açarları razılaşdırır"),
@@ -498,8 +499,8 @@ const QUESTIONS = [
     explanation: {en: "IKEv2 authenticates the endpoints and negotiates the keys and parameters for IPsec security associations.", az: "IKEv2 tərəflərin kimliyini təsdiqləyir və onların IPsec təhlükəsizlik assosiasiyaları üçün açarları və parametrləri razılaşdırmasına imkan verir."},
   },
   {
-    id: "q42", topic: 5,
-    prompt: {en: "Two hosts use ESP transport mode with encryption. Which statement describes an ordinary protected packet?", az: "İki kompüter şifrələmə ilə ESP nəqliyyat rejimindən istifadə edir. Qorunan paket adətən necə görünür?"},
+    id: "q42", topic: 5, difficulty: "medium",
+    prompt: {en: "Two hosts encrypt traffic with ESP transport mode. A technician needs to read the destination IP and the TCP port on the link between them. What will the capture show?", az: "İki kompüter trafiki ESP nəqliyyat rejimində şifrələyir. Texnik onların arasındakı bağlantıda təyinat IP ünvanını və TCP portunu görmək istəyir. Trafik qeydində nə görünəcək?"},
     options: [
       option(0, "A new outer IP header always hides the original IP header", "Yeni xarici IP başlığı ilkin IP başlığını həmişə gizlədir"),
       option(1, "Only the application data is encrypted, leaving TCP ports visible", "Yalnız tətbiq məlumatları şifrələnir, TCP portları isə görünür"),
@@ -510,33 +511,33 @@ const QUESTIONS = [
     explanation: {en: "In transport mode, ESP protects the IP payload, including the transport header. Tunnel mode instead wraps the original IP packet.", az: "Nəqliyyat rejimində ESP nəqliyyat başlığı da daxil olmaqla IP paketinin faydalı yükünü qoruyur. Tunel rejimində isə ilkin IP paketi bütövlükdə başqa paketin içində daşınır."},
   },
   {
-    id: "q43", topic: 5,
-    prompt: {en: "Only 10.50.0.0/16 is routed into a VPN. Where does a public website connection go if the usual default route stays local?", az: "Yalnız 10.50.0.0/16 şəbəkəsinə gedən trafik VPN-ə yönləndirilir. Standart marşrut yerli şlüzdən keçirsə, açıq internetdəki sayta bağlantı hansı yolla gedir?"},
+    id: "q43", topic: 5, difficulty: "high",
+    prompt: {en: "A laptop routes 10.50.0.0/16 through its VPN. Its only other route is the default via Wi-Fi. It contacts a file server at 10.50.8.5 and a printer at 10.51.8.5. Which paths do the packets take?", az: "Noutbuk 10.50.0.0/16 şəbəkəsinə gedən trafiki VPN vasitəsilə göndərir. Yeganə digər marşrut Wi-Fi üzərindən keçən standart marşrutdur. Noutbuk 10.50.8.5 ünvanındakı fayl serverinə və 10.51.8.5 ünvanındakı printerə qoşulur. Paketlər hansı yollarla gedir?"},
     options: [
-      option(0, "Through the VPN because it uses HTTPS", "HTTPS istifadə edildiyi üçün VPN vasitəsilə"),
-      option(1, "Through the local internet gateway", "Yerli internet şlüzü vasitəsilə"),
-      option(2, "Through the VPN until the first reply", "İlk cavab gələnə qədər VPN vasitəsilə"),
-      option(3, "Nowhere until a matching VPN route exists", "Uyğun VPN marşrutu yaranana qədər heç yerə getmir"),
+      option(0, "Both through the VPN", "Hər ikisinə VPN ilə"),
+      option(1, "Server through the VPN, printer via the Wi-Fi gateway", "Serverə VPN ilə, printerə Wi-Fi şlüzü ilə"),
+      option(2, "Server via the Wi-Fi gateway, printer through the VPN", "Serverə Wi-Fi şlüzü ilə, printerə VPN ilə"),
+      option(3, "Both via the Wi-Fi gateway", "Hər ikisinə Wi-Fi şlüzü ilə"),
     ],
     answer: 1,
-    explanation: {en: "This is split tunneling. Only matching routes enter the VPN. A full tunnel routes general internet traffic through the VPN too, with protection ending at the VPN peer.", az: "Bu, bölünmüş tunelləmədir. Yalnız müvafiq marşruta uyğun trafik VPN-ə daxil olur. Tam tuneldə ümumi internet trafiki də VPN-dən keçir və tunelin təmin etdiyi qoruma onun digər ucunda bitir."},
+    explanation: {en: "The /16 route matches destinations beginning with 10.50, so the file server uses the VPN. The printer begins with 10.51 and takes the default route.", az: "/16 marşrutu 10.50 ilə başlayan ünvanlara uyğundur. Ona görə fayl serverinə gedən paket VPN-dən keçir. Printerin ünvanı 10.51 ilə başladığı üçün ona gedən paket standart marşrutla göndərilir."},
   },
   {
-    id: "q44", topic: 6,
+    id: "q44", topic: 6, difficulty: "medium",
     type: "command",
     prompt: {en: "Show a compact summary of this machine’s interfaces and their assigned IP addresses.", az: "Bu kompüterin şəbəkə interfeyslərini və onların IP ünvanlarını qısa formada göstərən əmri yazın."},
     answer: "ip -br addr",
     explanation: {en: "The address listing shows assigned IP addresses. The brief flag puts each interface on a single line.", az: "Ünvan siyahısı interfeyslərə təyin edilmiş IP ünvanlarını göstərir. Qısa çıxış parametri hər interfeysin məlumatını bir sətirdə verir."},
   },
   {
-    id: "q45", topic: 6,
+    id: "q45", topic: 6, difficulty: "medium",
     type: "command",
     prompt: {en: "Show link-layer details for eth0, including its MAC address and link flags.", az: "eth0 interfeysinin MAC ünvanı və vəziyyət bayraqları da daxil olmaqla, kanal səviyyəsinə aid məlumatlarını göstərən əmri yazın."},
     answer: "ip link show dev eth0",
     explanation: {en: "The link listing includes the hardware address and interface flags. Specifying eth0 limits the output to that interface.", az: "İnterfeys siyahısında aparat ünvanı və vəziyyət bayraqları göstərilir. eth0 adını qeyd etdikdə yalnız həmin interfeysin məlumatı çıxır."},
   },
   {
-    id: "q46", topic: 6,
+    id: "q46", topic: 6, difficulty: "high",
     prompt: {en: "Using this routing table, which gateway will a packet to 10.20.8.9 use?", az: "Bu marşrut cədvəlinə əsasən, 10.20.8.9 ünvanına gedən paket hansı şlüzdən keçəcək?"},
     options: [
       option(0, "192.0.2.1", "192.0.2.1"),
@@ -549,34 +550,33 @@ const QUESTIONS = [
     sample: "$ ip route\ndefault via 192.0.2.1 dev eth0\n10.20.0.0/16 via 192.0.2.254 dev eth0\n192.0.2.0/24 dev eth0 scope link",
   },
   {
-    id: "q47", topic: 6,
-    prompt: {en: "Which clients can directly reach this IPv4 listener, without a proxy or forwarding rule?", az: "Hansı müştərilər bu IPv4 soketinə proksi və ya yönləndirmə qaydası olmadan birbaşa qoşula bilər?"},
+    id: "q47", topic: 6, difficulty: "easy",
+    prompt: {en: "Which Linux command lists listening TCP sockets with numeric addresses and ports?", az: "Linux-da bağlantı gözləyən TCP soketlərini rəqəmsal ünvan və portlarla hansı əmr göstərir?"},
     options: [
-      option(0, "Any client on the local subnet", "Yerli alt şəbəkədəki istənilən müştəri"),
-      option(1, "Clients in the same network namespace using loopback", "Eyni şəbəkə ad fəzasında geridönüş interfeysindən istifadə edən müştərilər"),
-      option(2, "Any IPv4 client that knows the hostname", "Host adını bilən istənilən IPv4 müştərisi"),
-      option(3, "Any client on a connected VPN", "Qoşulmuş istənilən VPN-dəki müştərilər"),
+      option(0, "ip route", "ip route"),
+      option(1, "ss -lnt", "ss -lnt"),
+      option(2, "ip neigh", "ip neigh"),
+      option(3, "ip link", "ip link"),
     ],
     answer: 1,
-    explanation: {en: "ss -lnt shows listening TCP sockets numerically. Binding to 127.0.0.1 limits this listener to IPv4 loopback in its own network namespace.", az: "ss -lnt bağlantı gözləyən TCP soketlərini rəqəmsal ünvanlarla göstərir. Soket 127.0.0.1 ünvanına bağlandığı üçün ona yalnız öz şəbəkə ad fəzasındakı IPv4 geridönüş interfeysi vasitəsilə qoşulmaq mümkündür."},
-    sample: "$ ss -lnt\nState   Recv-Q Send-Q Local Address:Port Peer Address:Port\nLISTEN  0      128    127.0.0.1:8080     0.0.0.0:*",
+    explanation: {en: "In ss -lnt, -l selects listening sockets, -n keeps addresses and ports numeric, and -t selects TCP.", az: "ss -lnt əmrində -l bağlantı gözləyən soketləri seçir, -n ünvan və portları rəqəmlərlə göstərir, -t isə TCP-ni seçir."},
   },
   {
-    id: "q48", topic: 6,
+    id: "q48", topic: 6, difficulty: "medium",
     type: "command",
     prompt: {en: "Send exactly three ICMP Echo Requests to 192.0.2.1.", az: "192.0.2.1 ünvanına düz üç ICMP Echo Request göndərən əmri yazın."},
     answer: "ping -c 3 192.0.2.1",
     explanation: {en: "The -c flag sets the number of requests. Here ping stops after sending three to the specified IPv4 address.", az: "-c parametri sorğuların sayını təyin edir. Bu halda ping göstərilən IPv4 ünvanına üç sorğu göndərdikdən sonra dayanır."},
   },
   {
-    id: "q49", topic: 6,
+    id: "q49", topic: 6, difficulty: "medium",
     type: "command",
     prompt: {en: "Use dig to ask DNS server 192.0.2.53 for the IPv4 address record of mixer.example.", az: "192.0.2.53 ünvanındakı DNS serverindən mixer.example üçün IPv4 ünvan qeydini soruşan dig əmrini yazın."},
     answer: "dig @192.0.2.53 mixer.example A",
     explanation: {en: "The @ argument selects the DNS server. An A record holds an IPv4 address.", az: "@ arqumenti DNS serverini seçir. A qeydində IPv4 ünvanı saxlanılır."},
   },
   {
-    id: "q50", topic: 6,
+    id: "q50", topic: 6, difficulty: "medium",
     type: "command",
     prompt: {en: "Trace the hops to 203.0.113.9 and display numeric addresses without hostname lookups.", az: "203.0.113.9 ünvanına gedən yolda keçid nöqtələrini izləyən əmri yazın. Host adlarını axtarmadan ünvanları rəqəmlərlə göstərin."},
     answer: "traceroute -n 203.0.113.9",
@@ -587,7 +587,7 @@ const QUESTIONS = [
 // Retired multiple-choice questions retained for original saved runs.
 const LEGACY_SLOTS = {
   35: {
-    id: "qlegacy36", topic: 4,
+    id: "qlegacy36", topic: 4, difficulty: "medium",
     prompt: {en: "Which command observes ARP traffic and includes Ethernet header details so you can compare senders?", az: "Göndərənləri müqayisə etmək üçün hansı əmr ARP trafikini izləyir və Ethernet başlıqlarını da göstərir?"},
     options: [
       option(0, "ip route show", "ip route show"),
@@ -599,7 +599,7 @@ const LEGACY_SLOTS = {
     explanation: {en: "The arp filter selects ARP traffic on the capture interface. The -e flag prints link-layer headers and -n disables name resolution.", az: "arp filtri izlənilən interfeysdə ARP trafikini seçir. -e parametri kanal səviyyəsinin başlıqlarını göstərir, -n isə ünvanların adlara çevrilməsini söndürür."},
   },
   36: {
-    id: "qlegacy37", topic: 4,
+    id: "qlegacy37", topic: 4, difficulty: "easy",
     prompt: {en: "A student wants to check what MAC the kernel currently associates with its IPv4 gateway. Which read-only command fits?", az: "Tələbə nüvənin IPv4 şlüzünə hazırda hansı MAC ünvanını uyğunlaşdırdığını yoxlamaq istəyir. Hansı əmr bu məlumatı dəyişiklik etmədən göstərir?"},
     options: [
       option(0, "ip neigh", "ip neigh"),
@@ -611,7 +611,7 @@ const LEGACY_SLOTS = {
     explanation: {en: "ip neigh shows the local neighbor cache, including IPv4-to-MAC mappings. A missing entry can simply mean the host has no cached mapping.", az: "ip neigh yerli qonşu keşini, o cümlədən IPv4 ünvanlarının MAC ünvanları ilə əlaqəsini göstərir. Qeydin olmaması kompüterin həmin uyğunluğu hələ keşə yazmadığını bildirə bilər."},
   },
   43: {
-    id: "qlegacy44", topic: 6,
+    id: "qlegacy44", topic: 6, difficulty: "easy",
     prompt: {en: "Which command gives a compact summary of addresses assigned to this Linux machine’s own interfaces?", az: "Bu Linux kompüterinin öz interfeyslərinə təyin edilmiş ünvanları hansı əmr qısa formada göstərir?"},
     options: [
       option(0, "ip neigh", "ip neigh"),
@@ -623,7 +623,7 @@ const LEGACY_SLOTS = {
     explanation: {en: "ip -br addr summarizes local interfaces and their assigned addresses. It does not discover every device on the LAN.", az: "ip -br addr yerli interfeysləri və onlara təyin edilmiş ünvanları qısa formada göstərir. Bu əmr LAN-dakı bütün cihazları aşkar etmir."},
   },
   44: {
-    id: "qlegacy45", topic: 6,
+    id: "qlegacy45", topic: 6, difficulty: "medium",
     prompt: {en: "You plugged in a cable and want to inspect the interface MAC and link flags, including LOWER_UP. Which command fits?", az: "Kabeli qoşmusunuz və interfeysin MAC ünvanı ilə yanaşı LOWER_UP daxil olmaqla vəziyyət bayraqlarına baxmaq istəyirsiniz. Hansı əmr uyğundur?"},
     options: [
       option(0, "ip link", "ip link"),
@@ -635,7 +635,7 @@ const LEGACY_SLOTS = {
     explanation: {en: "ip link shows link-layer details and flags. On an Ethernet interface, LOWER_UP normally indicates the driver reports physical carrier.", az: "ip link kanal səviyyəsinin məlumatlarını və bayraqlarını göstərir. Ethernet interfeysində LOWER_UP adətən sürücünün fiziki bağlantı siqnalı aşkarladığını bildirir."},
   },
   47: {
-    id: "qlegacy48", topic: 6,
+    id: "qlegacy48", topic: 6, difficulty: "medium",
     prompt: {en: "A ping to the gateway returns echo replies. What has this test established?", az: "Şlüzə göndərilən ping sorğularına əks-səda cavabları gəlir. Bu yoxlama nəyi təsdiqləyir?"},
     options: [
       option(0, "The gateway’s web interface is available", "Şlüzün veb interfeysi əlçatandır"),
@@ -647,7 +647,7 @@ const LEGACY_SLOTS = {
     explanation: {en: "ping tests ICMP Echo reachability and measures round-trip time. It does not test TCP services, and filtering can suppress replies from an otherwise reachable host.", az: "ping ICMP Echo ilə əlçatanlığı yoxlayır və gediş-gəliş vaxtını ölçür. TCP xidmətlərini yoxlamır. Filtrləmə əlçatan cihazın cavablarının qarşısını ala bilər."},
   },
   48: {
-    id: "qlegacy49", topic: 6,
+    id: "qlegacy49", topic: 6, difficulty: "medium",
     prompt: {en: "Which command asks a specific lab DNS resolver for the IPv4 record of mixer.example?", az: "Hansı əmr konkret laboratoriya DNS həll edicisindən mixer.example üçün IPv4 ünvan qeydini soruşur?"},
     options: [
       option(0, "dig @192.0.2.53 mixer.example A", "dig @192.0.2.53 mixer.example A"),
@@ -659,7 +659,7 @@ const LEGACY_SLOTS = {
     explanation: {en: "In dig, @ selects the DNS server and A requests an IPv4 address record. A reverse lookup with -x asks a different question.", az: "dig əmrində @ DNS serverini seçir, A isə IPv4 ünvan qeydini soruşur. -x ilə aparılan tərs axtarış ünvanın hansı ada uyğun gəldiyini soruşur."},
   },
   49: {
-    id: "qlegacy50", topic: 6,
+    id: "qlegacy50", topic: 6, difficulty: "high",
     prompt: {en: "What is the best reading of this traceroute excerpt?", az: "traceroute əmrinin bu çıxışını necə şərh etmək daha düzgündür?"},
     options: [
       option(0, "The route definitely ends at hop 2", "Marşrut mütləq 2-ci keçiddə bitir"),
@@ -670,5 +670,154 @@ const LEGACY_SLOTS = {
     answer: 3,
     explanation: {en: "traceroute probes with increasing TTLs. Asterisks mean no reply arrived for those probes. Routers may filter or rate-limit responses while forwarding traffic.", az: "traceroute TTL qiyməti getdikcə artan sınaq paketləri göndərir. Ulduzlar həmin paketlərə vaxtında cavab gəlmədiyini göstərir. Marşrutlayıcılar trafiki ötürməyə davam edərkən cavabları filtrləyə və ya onların tezliyini məhdudlaşdıra bilər."},
     sample: "$ traceroute -n 203.0.113.9\n1  192.0.2.1     1.2 ms  1.1 ms  1.0 ms\n2  * * *\n3  198.51.100.7  8.4 ms  8.1 ms  8.2 ms",
+  }
+};
+
+// Original wording and answer choices at revised positions in pre-difficulty runs.
+const PREVIOUS_SLOTS = {
+  4: {
+    id: "q05", topic: 0, difficulty: "medium",
+    prompt: {en: "A laptop uses 192.168.12.34/27. Which printer is on the same IPv4 subnet?", az: "Noutbukun ünvanı 192.168.12.34/27-dir. Hansı printer onunla eyni IPv4 alt şəbəkəsindədir?"},
+    options: [
+      option(0, "192.168.12.30", "192.168.12.30"),
+      option(1, "192.168.12.60", "192.168.12.60"),
+      option(2, "192.168.12.64", "192.168.12.64"),
+      option(3, "192.168.12.95", "192.168.12.95"),
+    ],
+    answer: 1,
+    explanation: {en: "A /27 splits the last octet into blocks of 32. This subnet spans .32 to .63, with usable host addresses .33 through .62.", az: "/27 prefiksi son okteti 32 ünvanlıq bloklara bölür. Bu alt şəbəkə .32 ilə .63 arasındadır. Cihazlara .33-dən .62-yə qədər ünvanlar verilə bilər."},
+  },
+  9: {
+    id: "q10", topic: 1, difficulty: "medium",
+    prompt: {en: "A DNS reply has its truncated bit set. How can the resolver retry the same query for a complete reply?", az: "DNS cavabındakı bit cavabın qısaldıldığını göstərir. Tam cavab almaq üçün həll edici həmin sorğunu necə təkrarlaya bilər?"},
+    options: [
+      option(0, "Use TCP port 53", "TCP port 53 üzərindən"),
+      option(1, "Use TCP port 25", "TCP port 25 üzərindən"),
+      option(2, "Use UDP port 68", "UDP port 68 üzərindən"),
+      option(3, "Use UDP port 123", "UDP port 123 üzərindən"),
+    ],
+    answer: 0,
+    explanation: {en: "Traditional DNS also uses TCP port 53. A client can retry over TCP when the UDP response is truncated.", az: "Ənənəvi DNS həm də TCP port 53 üzərindən işləyir. UDP cavabı qısaldıldıqda müştəri sorğunu TCP ilə təkrarlaya bilər."},
+  },
+  12: {
+    id: "q13", topic: 1, difficulty: "easy",
+    prompt: {en: "A browser uses HTTP/2 over TLS for a secure website. Which destination and protection are usual?", az: "Brauzer təhlükəsiz sayta TLS üzərindən HTTP/2 ilə qoşulur. Adətən hansı porta qoşulur və bağlantı necə qorunur?"},
+    options: [
+      option(0, "UDP 443 with QUIC protection", "QUIC qoruması ilə UDP 443"),
+      option(1, "TCP 80 with TLS protection", "TLS qoruması ilə TCP 80"),
+      option(2, "TCP 443 with TLS protection", "TLS qoruması ilə TCP 443"),
+      option(3, "TCP 22 with SSH protection", "SSH qoruması ilə TCP 22"),
+    ],
+    answer: 2,
+    explanation: {en: "HTTPS with HTTP/2 normally uses TLS over TCP 443. TLS protects the connection to the authenticated endpoint. HTTP/3 uses QUIC over UDP instead.", az: "HTTP/2 ilə HTTPS bağlantısında TLS adətən TCP 443 üzərindən işləyir. TLS kimliyi təsdiqlənmiş tərəflə bağlantını qoruyur. HTTP/3 isə UDP üzərindən QUIC istifadə edir."},
+  },
+  15: {
+    id: "q16", topic: 1, difficulty: "easy",
+    prompt: {en: "One mail server delivers a message directly to another domain’s mail server. Which service does it normally contact?", az: "Poçt serveri məktubu birbaşa başqa domenin poçt serverinə çatdırır. Adətən hansı xidmətə qoşulur?"},
+    options: [
+      option(0, "IMAP on TCP 143", "TCP 143 üzərindən IMAP"),
+      option(1, "SMTP on TCP 25", "TCP 25 üzərindən SMTP"),
+      option(2, "POP3 on TCP 110", "TCP 110 üzərindən POP3"),
+      option(3, "Message submission on TCP 587", "TCP 587 üzərindən məktub göndərmə xidməti"),
+    ],
+    answer: 1,
+    explanation: {en: "Mail servers use SMTP on TCP 25 for inter-server delivery. Port 587 usually serves clients submitting outgoing mail.", az: "Poçt serverləri məktubları bir-birinə TCP 25 üzərindən SMTP ilə çatdırır. 587-ci portdan isə adətən müştərilər çıxan məktubu serverə təqdim etmək üçün istifadə edirlər."},
+  },
+  19: {
+    id: "q20", topic: 2, difficulty: "medium",
+    prompt: {en: "A school connects its 10.1.0.0/24 lab to a different IP subnet. Which device normally acts as the next hop?", az: "Məktəb 10.1.0.0/24 laboratoriya şəbəkəsini başqa bir IP alt şəbəkəsinə qoşur. Adətən hansı cihaz növbəti keçid rolunu oynayır?"},
+    options: [
+      option(0, "An unmanaged Layer 2 switch", "İdarə olunmayan 2-ci səviyyə kommutatoru"),
+      option(1, "A router", "Marşrutlayıcı"),
+      option(2, "An Ethernet hub", "Ethernet konsentratoru"),
+      option(3, "A standalone wireless bridge", "Ayrıca simsiz körpü"),
+    ],
+    answer: 1,
+    explanation: {en: "A router forwards packets between IP networks. A multilayer switch with routing enabled can perform the same role.", az: "Marşrutlayıcı paketləri IP şəbəkələri arasında ötürür. Marşrutlaşdırma funksiyası aktiv olan çoxsəviyyəli kommutator da bu işi görə bilər."},
+  },
+  29: {
+    id: "q30", topic: 3, difficulty: "medium",
+    prompt: {en: "The school’s secured SSID appears a second time as an open network asking for school credentials. What is the safest response?", az: "Məktəbin qorunan şəbəkəsi ilə eyni SSID-ni daşıyan açıq şəbəkə görünür və məktəb hesabınızın giriş məlumatlarını istəyir. Ən təhlükəsiz addım hansıdır?"},
+    options: [
+      option(0, "Join whichever has the stronger radio signal", "Siqnalı daha güclü olan şəbəkəyə qoşulmaq"),
+      option(1, "Use the open version if its SSID is spelled correctly", "SSID eyni yazılıbsa, açıq şəbəkədən istifadə etmək"),
+      option(2, "Disconnect and verify the approved network settings with IT", "Bağlantını kəsib təsdiqlənmiş şəbəkə parametrlərini İT şöbəsi ilə dəqiqləşdirmək"),
+      option(3, "Trust the portal if it displays the school’s logo", "Məktəbin loqosu görünürsə, portala etibar etmək"),
+    ],
+    answer: 2,
+    explanation: {en: "An evil twin can copy a network name and branding. Verify the expected security profile through a trusted channel before entering credentials.", az: "Saxta giriş nöqtəsi şəbəkənin adını və görünüşünü təqlid edə bilər. Giriş məlumatlarını yazmazdan əvvəl gözlənilən təhlükəsizlik parametrlərini etibarlı kanal vasitəsilə dəqiqləşdirin."},
+  },
+  32: {
+    id: "q33", topic: 4, difficulty: "medium",
+    prompt: {en: "A host sends traffic to a remote IPv4 server through its Ethernet gateway. Whose MAC address goes in the outgoing frame?", az: "Kompüter uzaq IPv4 serverinə trafiki Ethernet şlüzü vasitəsilə göndərir. Çıxan kadrın təyinat sahəsində hansı interfeysin MAC ünvanı yazılır?"},
+    options: [
+      option(0, "The gateway’s local interface", "Şlüzün yerli interfeysinin"),
+      option(1, "The remote server’s interface", "Uzaq serverin interfeysinin"),
+      option(2, "The local DNS resolver’s interface", "Yerli DNS həll edicisinin interfeysinin"),
+      option(3, "The final router at the server’s site", "Server tərəfdəki son marşrutlayıcının interfeysinin"),
+    ],
+    answer: 0,
+    explanation: {en: "The Ethernet destination is the next hop on this link. The IP destination remains the remote server.", az: "Ethernet kadrının təyinatı həmin bağlantıdakı növbəti keçiddir. IP paketinin təyinatı isə uzaq server olaraq qalır."},
+  },
+  34: {
+    id: "q35", topic: 4, difficulty: "medium",
+    prompt: {en: "Two different MAC addresses repeatedly claim the gateway IP. What should you check before concluding ARP spoofing occurred?", az: "İki fərqli MAC ünvanı təkrarən eyni şlüz IP ünvanına sahib olduğunu bildirir. Bunun ARP saxtalaşdırması olduğuna qərar verməzdən əvvəl nəyi yoxlamaq lazımdır?"},
+    options: [
+      option(0, "Whether the DNS TTL expired", "DNS qeydinin TTL müddətinin bitib-bitmədiyini"),
+      option(1, "The documented gateway MACs and any authorized failover", "Şlüzün sənədləşdirilmiş MAC ünvanlarını və ehtiyat şlüzə keçidin nəzərdə tutulub-tutulmadığını"),
+      option(2, "Whether HTTPS is using port 443", "HTTPS-in 443-cü portdan istifadə edib-etmədiyini"),
+      option(3, "The default lease length of wireless clients", "Simsiz müştərilər üçün standart icarə müddətini"),
+    ],
+    answer: 1,
+    explanation: {en: "Conflicting claims warrant investigation. Compare them with trusted device inventory and failover or maintenance records to distinguish a legitimate change.", az: "Ziddiyyətli məlumatlar araşdırılmalıdır. Dəyişikliyin qanuni olub-olmadığını müəyyən etmək üçün onları etibarlı cihaz siyahısı, ehtiyat şlüzə keçid və texniki xidmət qeydləri ilə müqayisə edin."},
+  },
+  38: {
+    id: "q39", topic: 5, difficulty: "medium",
+    prompt: {en: "An OpenVPN profile uses a TLS control channel and specifies UDP. What does that mean for this connection?", az: "OpenVPN profilində TLS idarəetmə kanalı və nəqliyyat protokolu kimi UDP göstərilib. Bu, bağlantı üçün nə deməkdir?"},
+    options: [
+      option(0, "TLS requires the profile to switch to TCP", "TLS profilin TCP-yə keçməsini tələb edir"),
+      option(1, "OpenVPN can authenticate peers with TLS and carry tunnel traffic over UDP", "OpenVPN tərəflərin kimliyini TLS ilə təsdiqləyib tunel trafikini UDP ilə daşıya bilər"),
+      option(2, "Only the initial DNS lookup can use UDP", "Yalnız ilkin DNS sorğusu UDP ilə göndərilə bilər"),
+      option(3, "Application traffic inside the tunnel must also use UDP", "Tuneldəki tətbiq trafiki də mütləq UDP istifadə etməlidir"),
+    ],
+    answer: 1,
+    explanation: {en: "OpenVPN supports UDP or TCP as its outer transport. TLS-mode sessions use a control channel to authenticate and negotiate data-channel keys.", az: "OpenVPN xarici nəqliyyat protokolu kimi həm UDP, həm də TCP ilə işləyir. TLS rejimində tərəflərin kimliyini təsdiqləmək və məlumat kanalının açarlarını razılaşdırmaq üçün idarəetmə kanalından istifadə olunur."},
+  },
+  41: {
+    id: "q42", topic: 5, difficulty: "easy",
+    prompt: {en: "Two hosts use ESP transport mode with encryption. Which statement describes an ordinary protected packet?", az: "İki kompüter şifrələmə ilə ESP nəqliyyat rejimindən istifadə edir. Qorunan paket adətən necə görünür?"},
+    options: [
+      option(0, "A new outer IP header always hides the original IP header", "Yeni xarici IP başlığı ilkin IP başlığını həmişə gizlədir"),
+      option(1, "Only the application data is encrypted, leaving TCP ports visible", "Yalnız tətbiq məlumatları şifrələnir, TCP portları isə görünür"),
+      option(2, "The original IP header is removed before transit", "İlkin IP başlığı ötürmədən əvvəl silinir"),
+      option(3, "The original IP header stays visible while ESP protects its payload", "İlkin IP başlığı görünür, ESP isə paketin faydalı yükünü qoruyur"),
+    ],
+    answer: 3,
+    explanation: {en: "In transport mode, ESP protects the IP payload, including the transport header. Tunnel mode instead wraps the original IP packet.", az: "Nəqliyyat rejimində ESP nəqliyyat başlığı da daxil olmaqla IP paketinin faydalı yükünü qoruyur. Tunel rejimində isə ilkin IP paketi bütövlükdə başqa paketin içində daşınır."},
+  },
+  42: {
+    id: "q43", topic: 5, difficulty: "medium",
+    prompt: {en: "Only 10.50.0.0/16 is routed into a VPN. Where does a public website connection go if the usual default route stays local?", az: "Yalnız 10.50.0.0/16 şəbəkəsinə gedən trafik VPN-ə yönləndirilir. Standart marşrut yerli şlüzdən keçirsə, açıq internetdəki sayta bağlantı hansı yolla gedir?"},
+    options: [
+      option(0, "Through the VPN because it uses HTTPS", "HTTPS istifadə edildiyi üçün VPN vasitəsilə"),
+      option(1, "Through the local internet gateway", "Yerli internet şlüzü vasitəsilə"),
+      option(2, "Through the VPN until the first reply", "İlk cavab gələnə qədər VPN vasitəsilə"),
+      option(3, "Nowhere until a matching VPN route exists", "Uyğun VPN marşrutu yaranana qədər heç yerə getmir"),
+    ],
+    answer: 1,
+    explanation: {en: "This is split tunneling. Only matching routes enter the VPN. A full tunnel routes general internet traffic through the VPN too, with protection ending at the VPN peer.", az: "Bu, bölünmüş tunelləmədir. Yalnız müvafiq marşruta uyğun trafik VPN-ə daxil olur. Tam tuneldə ümumi internet trafiki də VPN-dən keçir və tunelin təmin etdiyi qoruma onun digər ucunda bitir."},
+  },
+  46: {
+    id: "q47", topic: 6, difficulty: "medium",
+    prompt: {en: "Which clients can directly reach this IPv4 listener, without a proxy or forwarding rule?", az: "Hansı müştərilər bu IPv4 soketinə proksi və ya yönləndirmə qaydası olmadan birbaşa qoşula bilər?"},
+    options: [
+      option(0, "Any client on the local subnet", "Yerli alt şəbəkədəki istənilən müştəri"),
+      option(1, "Clients in the same network namespace using loopback", "Eyni şəbəkə ad fəzasında geridönüş interfeysindən istifadə edən müştərilər"),
+      option(2, "Any IPv4 client that knows the hostname", "Host adını bilən istənilən IPv4 müştərisi"),
+      option(3, "Any client on a connected VPN", "Qoşulmuş istənilən VPN-dəki müştərilər"),
+    ],
+    answer: 1,
+    explanation: {en: "ss -lnt shows listening TCP sockets numerically. Binding to 127.0.0.1 limits this listener to IPv4 loopback in its own network namespace.", az: "ss -lnt bağlantı gözləyən TCP soketlərini rəqəmsal ünvanlarla göstərir. Soket 127.0.0.1 ünvanına bağlandığı üçün ona yalnız öz şəbəkə ad fəzasındakı IPv4 geridönüş interfeysi vasitəsilə qoşulmaq mümkündür."},
+    sample: "$ ss -lnt\nState   Recv-Q Send-Q Local Address:Port Peer Address:Port\nLISTEN  0      128    127.0.0.1:8080     0.0.0.0:*",
   }
 };

@@ -188,7 +188,8 @@ function renderQuestion() {
     t(left === 1 ? "attempt" : "attempts", {n: left}) + '</span></div>' +
     '<div class="progress" role="progressbar" aria-label="' + t("position") + '" aria-valuenow="' + count +
     '" aria-valuemin="0" aria-valuemax="50" aria-valuetext="' + t("positionText", {n: count}) + '"><span style="width:' + count * 2 + '%"></span></div>' +
-    '<div class="topic-tag">' + icon(topic.icon) + topic.name[language] + '</div>' +
+    '<div class="question-tags"><span class="topic-tag">' + icon(topic.icon) + topic.name[language] + '</span>' +
+    '<span class="difficulty-tag">' + t(q.difficulty) + '</span></div>' +
     '<h2 class="q-title" id="prompt" tabindex="-1">' + labText(q.prompt[language]) + '</h2>' +
     (q.sample ? terminalOutput(q.sample) : '') +
     '<form id="answer-form">' + answerControls(q, resolved) + feedback(q, resolved) +
@@ -205,6 +206,19 @@ function renderQuestion() {
 function render(focusChange = false) {
   clearTimeout(timer);
   const index = run.history.length;
+  const entry = classroomReporting.enrollment(run.id);
+  $("entry").hidden = !!entry?.joined;
+  $("workspace").hidden = !entry?.joined;
+  const skip = document.querySelector(".skip");
+  skip.href = entry?.joined ? "#quiz" : "#student-name";
+  showMessage(skip, entry?.joined ? "skip" : "skipEntry");
+  if (entry?.joined) {
+    try { classroomReporting.update(run,entry); } catch { showMessage($("report-status"),"outboxFailed"); }
+  } else {
+    classroomReporting.update(run,null);
+    if (entry?.name && !$("student-name").value) $("student-name").value=entry.name;
+    return;
+  }
   if (index === QUESTIONS.length) renderResults();
   else renderQuestion();
   renderSidebar();
@@ -304,6 +318,7 @@ quiz.addEventListener("click", e => {
   if (e.target.closest("#restart")) change(() => {
     if (currentQuestion(run)) return false;
     run = newRun();
+    $("student-name").value="";
   });
 });
 $("open-guide").addEventListener("click", () => {clearTimeout(timer);guide.showModal();});
@@ -312,16 +327,26 @@ guide.addEventListener("close", () => {
   if (run.nextAt !== null) change(() => {run.nextAt = Date.now() + 9000;});
   else render();
 });
+$("entry-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name=$("student-name").value.trim();
+  if (!name) {showMessage($("entry-error"),"enterName");return;}
+  const button=e.currentTarget.querySelector("button");
+  button.disabled=true;
+  showMessage($("entry-error"),"connecting");
+  try {
+    await classroomReporting.start(run,name);
+    showMessage($("entry-error"),"");
+    render(true);
+  } catch (error) {showMessage($("entry-error"),errorKey(error));}
+  finally {button.disabled=false;}
+});
+
 function translatePage() {
-  document.documentElement.lang = language;
-  $("language").value = language;
+  localizeControls();
   document.querySelector(".topology img").src = "assets/topology.svg" + (language === "az" ? "#az" : "");
-  document.querySelectorAll("[data-text]").forEach(el => {
-    el.textContent = t(el.dataset.text, el.dataset);
-  });
   // Only the two authored guide paragraphs contain inline emphasis.
   document.querySelectorAll("[data-rich]").forEach(el => { el.innerHTML = t(el.dataset.rich); });
-  document.querySelectorAll("[data-label]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.label)); });
   document.querySelectorAll("[data-alt]").forEach(el => { el.alt = t(el.dataset.alt); });
 }
 
@@ -349,6 +374,7 @@ $("language").addEventListener("change", e => {
 });
 window.addEventListener("storage", e => {
   if (e.key === LANGUAGE_KEY) switchLanguage(e.newValue === "az" ? "az" : "en");
+  if (e.key === "blues-lab.class.join."+run.id) render();
   if (e.key !== SAVE_KEY) return;
   const next = readSaved();
   if (next) {run = next;render();}

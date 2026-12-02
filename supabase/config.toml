@@ -1,0 +1,10 @@
+project_id = "still-got-the-blues"
+
+[auth]
+site_url = "http://127.0.0.1:3000"
+enable_signup = true
+enable_anonymous_sign_ins = true
+minimum_password_length = 14
+
+[auth.email]
+enable_signup = true

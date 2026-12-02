@@ -73,6 +73,8 @@ h1 span { color: #80a8ff; }
 .progress { height: 3px; margin: 0 calc(-1 * var(--pad)) 22px; background: #253247; overflow: hidden; }
 .progress span { display: block; height: 100%; background: #658fff; }
 .topic-tag { display: inline-flex; gap: 7px; padding: 3px 8px; border: 1px solid #30486d; border-radius: 4px; background: #182943; color: #a6c6ff; font-size: .75rem; font-weight: 540; }
+.question-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.difficulty-tag { padding: 2px 8px; border: 1px solid #61738d; border-radius: 4px; color: var(--ink); font-size: .8125rem; font-weight: 600; }
 .q-title { margin: 12px 0 18px; font-weight: 610; letter-spacing: -.032em; font-size: clamp(1.35rem, 1.85vw, 1.65rem); line-height: 1.28; }
 .q-title code, .opttext code, .feedback code, .review code { font-size: .94em; }
 .command-label { display: block; margin-bottom: 7px; color: #cfdbed; font-weight: 600; }
@@ -233,3 +235,28 @@ dialog p, .review p, .review li { color: #c3d1e3; margin-top: 6px; }
   .stat-label { align-items: baseline; }
   .hero-meta { flex-wrap: wrap; }
 }
+
+[hidden] { display: none !important; }
+.entry-panel { padding: clamp(19px, 3vw, 32px); margin-block: 22px; max-width: 620px; }
+.entry-panel h2, .report-table h2 { font-size: 1.25rem; letter-spacing: -.02em; }
+.entry-panel form { display: grid; gap: 10px; margin-top: 19px; }
+.entry-panel label { font-size: .9rem; font-weight: 600; }
+.entry-panel input { width: 100%; border: 1px solid #475d7d; border-radius: 6px; background: #0b1422; color: var(--ink); padding: 11px 12px; }
+.entry-panel input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.entry-panel p, .report-explanation { color: var(--muted); }
+.entry-panel .submit { justify-self: start; margin-top: 5px; min-height: 44px; }
+.entry-panel p:empty, #report-status:empty, #dashboard-message:empty { display: none; }
+button:disabled { opacity: .65; cursor: default; }
+#dashboard-message, #report-status { margin-block: 14px; color: #bcd4ff; }
+.dashboard-heading { font-size: clamp(2rem,4vw,3.25rem); margin-block: 30px 15px; }
+.report-table { padding: 18px; margin-block: 18px; }
+.table-scroll { overflow-x: auto; }
+.report-table table { width: 100%; border-collapse: collapse; margin-block: 10px; text-align: left; }
+.report-table th, .report-table td { padding: 10px; border-bottom: 1px solid var(--line); }
+.report-table th { color: var(--muted); font-size: .82rem; }
+.report-table tbody tr { cursor: pointer; }
+.report-table tbody tr:hover { background: #182943; }
+.run-name { color: var(--blue); background: transparent; border: 0; text-align: left; padding: 6px 0; overflow-wrap: anywhere; }
+.run-reference { display: block; white-space: nowrap; color: var(--muted); font-family: var(--mono); }
+#events { padding-left: 22px; font: .875rem/1.8 var(--mono); }
+#details h2 { margin-bottom: 10px; overflow-wrap: anywhere; }

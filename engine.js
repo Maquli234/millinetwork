@@ -2,11 +2,12 @@ const SAVE_KEY = "blues-lab.quiz.v1";
 
 function newRun() {
   const id = globalThis.crypto?.randomUUID?.() || (Date.now() + "-" + Math.random());
-  return {version: 2, id, history: [], tries: [], selected: null, nextAt: null};
+  return {version: 3, id, history: [], tries: [], selected: null, nextAt: null};
 }
 
 function questionAt(run, index) {
   if (run.version === undefined && LEGACY_SLOTS[index]) return LEGACY_SLOTS[index];
+  if (run.version !== 3 && PREVIOUS_SLOTS[index]) return PREVIOUS_SLOTS[index];
   return QUESTIONS[index];
 }
 
@@ -81,7 +82,7 @@ function validTries(tries, q) {
 }
 
 function validRun(run) {
-  if (!run || (run.version !== undefined && run.version !== 2) || typeof run.id !== "string"
+  if (!run || ![undefined, 2, 3].includes(run.version) || typeof run.id !== "string"
       || !Array.isArray(run.history) || run.history.length > QUESTIONS.length || !Array.isArray(run.tries)) return false;
   if (!run.history.every((tries, i) => {
     const q = questionAt(run, i);

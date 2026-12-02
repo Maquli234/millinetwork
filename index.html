@@ -11,10 +11,12 @@
   <script src="questions.js" defer></script>
   <script src="language.js" defer></script>
   <script src="engine.js" defer></script>
+  <script src="classroom.js" defer></script>
+  <script src="reporting.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
-<a class="skip" data-text="skip" href="#quiz">Skip to question</a>
+<a class="skip" data-text="skipEntry" href="#student-name">Skip to student entry</a>
 <header class="top"><div class="top-inner wrap">
   <div class="brand"><img src="assets/network-node.svg" width="36" height="36" alt=""><strong data-text="brand">Network Lab</strong><span class="brand-divider" aria-hidden="true">/</span><span class="brand-section" data-text="practice">Practice lab</span></div>
   <div class="header-tools">
@@ -40,13 +42,25 @@
       <div class="hero-meta"><span><i data-icon="cards"></i><span data-text="questions" data-n="50">50 questions</span></span><b aria-hidden="true"></b><span><i data-icon="network"></i><span data-text="topics" data-n="7">7 topics</span></span><b aria-hidden="true"></b><span><i data-icon="clock"></i><span data-text="pace">Self-paced</span></span></div>
     </div>
   </section>
-  <div class="workspace">
-    <section class="panel question-card" id="quiz" data-label="quiz" aria-label="Practice quiz" tabindex="-1"><noscript>Enable JavaScript to start the quiz. <span lang="az">Testə başlamaq üçün JavaScript-i aktiv edin.</span></noscript></section>
+  <section class="panel entry-panel" id="entry" aria-labelledby="entry-title">
+    <h2 id="entry-title" data-text="studentEntry">Student entry</h2>
+    <noscript>Enable JavaScript to start the quiz. <span lang="az">Testə başlamaq üçün JavaScript-i aktiv edin.</span></noscript>
+    <form id="entry-form" novalidate>
+      <label for="student-name" data-text="className">Classroom username</label>
+      <input id="student-name" name="username" maxlength="64" required autocomplete="off" aria-describedby="entry-notice">
+      <p id="entry-notice" data-text="notice">Your teacher can see your username, current question, and when this quiz tab is hidden or visible again.</p>
+      <button class="submit" data-text="startQuiz">Start quiz</button>
+      <p id="entry-error" role="status"></p>
+    </form>
+  </section>
+  <div class="workspace" id="workspace" hidden>
+    <section class="panel question-card" id="quiz" data-label="quiz" aria-label="Practice quiz" tabindex="-1"></section>
     <aside data-label="session" aria-label="Session details">
       <section class="panel topics-panel"><header><i data-icon="network"></i><h2 data-text="topicsTitle">Quiz topics</h2></header><ol id="topics"></ol></section>
       <section class="panel stats"><header><i data-icon="chart"></i><h2 data-text="statsTitle">Session stats</h2></header><div id="stats"></div></section>
     </aside>
   </div>
+  <p id="report-status" role="status"></p>
   <footer><span id="save-status"><i data-icon="save"></i><span data-text="saved">Progress saved in this browser</span></span></footer>
 </main>
 <dialog id="guide" aria-labelledby="guide-title">
