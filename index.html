@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080e1b">
+  <meta name="description" content="Practice networking and red-team fundamentals in a 50-question classroom quiz. Your progress stays in this browser.">
+  <title>Still Got The Blues</title>
+  <link rel="icon" href="assets/network-node.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="questions.js" defer></script>
+  <script src="engine.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#quiz">Skip to question</a>
+<header class="top"><div class="top-inner wrap">
+  <div class="brand"><img src="assets/network-node.svg" width="36" height="36" alt=""><strong>Network Lab</strong><span class="brand-divider" aria-hidden="true">/</span><span class="brand-section">Practice lab</span></div>
+  <button class="guide-button" id="open-guide" type="button"><i data-icon="book"></i>Lab guide</button>
+</div></header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <picture class="topology">
+      <source media="(max-width: 620px)" srcset="assets/topology-small.svg">
+      <img src="assets/topology.svg" alt="Lab network topology" width="602" height="248">
+    </picture>
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Cybersecurity practice lab</div>
+      <h1 id="title">Still Got The <span>Blues</span></h1>
+      <p>Networking and red-team fundamentals</p>
+      <div class="hero-meta"><span><i data-icon="cards"></i>50 questions</span><b aria-hidden="true"></b><span><i data-icon="network"></i>7 topics</span><b aria-hidden="true"></b><span><i data-icon="clock"></i>Self-paced</span></div>
+    </div>
+  </section>
+  <div class="workspace">
+    <section class="panel question-card" id="quiz" aria-label="Practice quiz" tabindex="-1"><noscript>Enable JavaScript to start the quiz.</noscript></section>
+    <aside aria-label="Session details">
+      <section class="panel topics-panel"><header><i data-icon="network"></i><h2>Quiz topics</h2></header><ol id="topics"></ol></section>
+      <section class="panel stats"><header><i data-icon="chart"></i><h2>Session stats</h2></header><div id="stats"></div></section>
+    </aside>
+  </div>
+  <footer><span id="save-status"><i data-icon="save"></i>Progress saved in this browser</span></footer>
+</main>
+<dialog id="guide" aria-labelledby="guide-title">
+  <header><h2 id="guide-title">Lab guide</h2><button id="close-guide" class="close" aria-label="Close lab guide"><i data-icon="x"></i></button></header>
+  <p>Work through 50 questions across seven networking topics. Each question is worth one point.</p>
+  <h3>Answering a question</h3><p>Select one option or type the requested command from memory, then press <strong>Check answer</strong>. You have three attempts. A correct answer on any attempt earns the point. Blank commands and equivalent repeats keep your remaining attempts.</p>
+  <p>After three misses, you’ll see the correct answer. Read the explanation before the quiz moves on, or use <strong>Pause</strong> for more time.</p>
+  <h3>Keyboard controls</h3><p>Tab to the choices, use the arrow keys to select an answer, then press Enter to check it. On multiple-choice questions, A–D selects an option. In a command field, type normally and press Enter to check your command.</p>
+  <h3>Your progress</h3><p>This browser saves your answers and command drafts on this device. After the last question, review your misses or restart with a fresh score.</p>
+</dialog>
+</body>
+</html>

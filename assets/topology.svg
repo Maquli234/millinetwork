@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="602" height="248" viewBox="0 0 602 248" fill="none" stroke-linejoin="round">
+  <title>Lab subnet with a router, Ethernet switch, wireless access point, and wired and wireless clients</title>
+  <defs>
+    <pattern id="grid" width="60" height="32" patternUnits="userSpaceOnUse">
+      <path d="m0 0 60 32M60 0 0 32" stroke="#5481c3" stroke-opacity=".23" stroke-width=".8"/>
+      <circle cx="30" cy="16" r="1" fill="#8ba6d0" opacity=".32"/>
+    </pattern>
+    <radialGradient id="field"><stop stop-color="white"/><stop offset=".75" stop-color="#aaa"/><stop offset="1"/></radialGradient>
+    <mask id="fade"><ellipse cx="305" cy="135" rx="306" ry="141" fill="url(#field)"/></mask>
+    <linearGradient id="top" x2=".8" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#284c89"/><stop offset="1" stop-color="#132948"/></linearGradient>
+    <linearGradient id="case"><stop stop-color="#102a55"/><stop offset=".55" stop-color="#315ba3"/><stop offset="1" stop-color="#122f63"/></linearGradient>
+    <linearGradient id="router"><stop stop-color="#1d4084"/><stop offset=".48" stop-color="#4279e2"/><stop offset="1" stop-color="#163772"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#2867eb" stop-opacity=".28"/><stop offset="1" stop-color="#2867eb" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#grid)" mask="url(#fade)" d="M0 0h602v248H0z"/>
+  <ellipse cx="297" cy="133" rx="117" ry="51" fill="url(#halo)"/>
+  <!-- Copper links follow the grid. The dashed link is wireless. -->
+  <g stroke="#5489fa" stroke-width="1.6">
+    <path d="m292 121-115 61M155 177l-64-34v-21m90 69 47 25"/>
+    <path d="m296 120 91-49 44 23"/>
+    <path d="m452 101 35 19-19 10 48 26" stroke="#67b5de" stroke-dasharray="4 5"/>
+  </g>
+  <g fill="#85e5ff" stroke="#1d3965" stroke-width="1.3">
+    <circle cx="215" cy="162" r="3.3"/><circle cx="110" cy="153" r="3"/><circle cx="387" cy="71" r="3.3"/><circle cx="486" cy="140" r="3"/><circle cx="228" cy="216" r="3"/>
+  </g>
+  <!-- Wired desktop and stand -->
+  <g stroke="#7199dc" stroke-width="1.35">
+    <path d="m65 126 16-9 23 12-16 9z" fill="#213c64"/><path d="m82 109 9 5v13l-9-5z" fill="#19304f"/>
+    <path d="m59 74 5-3 53 28v38l-5 3-53-28z" fill="#14233a"/><path d="m59 74 53 29v37l-53-28z" fill="#223e6b"/>
+    <path d="m64 81 43 23v27l-43-23z" fill="#09182f"/><path d="m69 89 12 6m-12-1 23 12" stroke="#4573ab"/>
+  </g>
+  <!-- Switch with recessed Ethernet ports -->
+  <g stroke="#729de9" stroke-width="1.25">
+    <path d="m120 171 32-17 59 31-32 18z" fill="url(#top)"/><path d="m120 171 59 32v12l-59-32z" fill="#213d6e"/>
+    <path d="m179 203 32-18v12l-32 18z" fill="#101f3a"/>
+    <g transform="matrix(1 .53 0 1 125 177)" stroke="#6889b9" fill="#09162d" stroke-width=".9">
+      <rect width="6" height="4"/><rect x="8" width="6" height="4"/><rect x="16" width="6" height="4"/><rect x="24" width="6" height="4"/><rect x="32" width="6" height="4"/><rect x="40" width="6" height="4"/>
+    </g>
+    <path d="m144 170 14 7m-10-9 14 7m-10-9 14 7" stroke="#4c70a5"/>
+  </g>
+  <!-- Router, with the four routing arrows on its top face -->
+  <g stroke="#79a7ff" stroke-width="1.5">
+    <path d="M241 109c0-15 25-27 55-27s55 12 55 27v25c0 15-25 27-55 27s-55-12-55-27z" fill="url(#router)"/>
+    <path d="M241 125c0 15 25 27 55 27s55-12 55-27" stroke="#244b90"/>
+    <ellipse cx="296" cy="109" rx="55" ry="27" fill="url(#top)" stroke="#94beff"/>
+    <g transform="matrix(1 .48 -1 .48 296 109)" fill="#c1e1ff" stroke="none">
+      <path id="arrow" d="M-22-3h14v-4l8 7-8 7V3h-14z" transform="translate(-4 0)"/>
+      <use href="#arrow" transform="rotate(180)"/><path id="out" d="M-3-6h6v-12h5l-8-9-8 9h5z"/><use href="#out" transform="rotate(180)"/>
+    </g>
+    <path d="m252 136 4 2m3 1.5 4 1.5" stroke="#90eeff" stroke-width="2.5"/>
+  </g>
+  <!-- Access point with twin antennas -->
+  <g stroke="#729de9" stroke-width="1.3">
+    <path d="m398 88 30-16 42 22-30 17z" fill="url(#top)"/><path d="m398 88 42 23v9l-42-22z" fill="url(#case)"/>
+    <path d="m440 111 30-17v9l-30 17z" fill="#142c52"/>
+    <path d="M408 88V61m32 32V66" stroke="#223f71" stroke-width="5" stroke-linecap="round"/><path d="M407 87V61m32 31V66" stroke="#8eb8ff" stroke-linecap="round"/>
+    <path d="M408 48q14-12 29 0m-24 5q10-8 19 0m-14 5q5-4 9 0" stroke="#76c8f6" stroke-linecap="round"/>
+    <path d="m405 95 4 2" stroke="#92eeff" stroke-width="2"/>
+  </g>
+  <!-- Wireless laptop -->
+  <g stroke="#7199dc" stroke-width="1.25">
+    <path d="m479 166 26-14 42 23-26 14-42-23z" fill="url(#top)"/><path d="m479 166 42 23 26-14v3l-26 14-42-23z" fill="#172d51"/>
+    <path d="m505 151 5-34 42 22-5 36z" fill="#213e68"/><path d="m509 149 4-26 34 18-4 26z" fill="#0c1e3a"/><path d="m498 161 27 14m-22-17 27 14" stroke="#5273a4"/>
+  </g>
+  <g fill="#9fbde5" font-family="ui-monospace, monospace" font-size="10.5" letter-spacing=".8">
+    <text x="259" y="65">R1 / ROUTER</text><text x="65" y="164">PC-01</text><text x="115" y="232">SW1 / SWITCH</text><text x="448" y="62">AP-01</text><text x="498" y="210">LAPTOP</text>
+  </g>
+  <path d="M239 216h10" stroke="#466caa"/><text x="255" y="219" fill="#839dc5" font-family="ui-monospace, monospace" font-size="10.5">192.168.1.0/24</text>
+</svg>
