@@ -102,10 +102,10 @@ function canSelect(run, choice) {
 
 function submissionHint(run, value) {
   const q = currentQuestion(run);
-  if (q.type !== "command") return canSelect(run, value) ? "" : "Choose an answer first.";
+  if (q.type !== "command") return canSelect(run, value) ? "" : "chooseFirst";
   const key = typeof value === "string" && commandKey(value);
-  if (!key) return "Type a command first.";
-  if (run.tries.some(previous => commandKey(previous) === key)) return "You already tried that command. Edit it and try again.";
+  if (!key) return "typeFirst";
+  if (run.tries.some(previous => commandKey(previous) === key)) return "duplicate";
   return "";
 }
 
@@ -115,8 +115,8 @@ function checkAnswer(run, now, value = run.selected) {
   run.tries.push(value);
   run.selected = null;
   if (finished(run.tries, q)) {
-    const answer = q.type === "command" ? q.answer : q.options[q.answer];
-    const wordCount = (answer + " " + q.explanation).split(/\s+/).length;
+    const answer = q.type === "command" ? q.answer : q.options.find(option => option.id === q.answer).en;
+    const wordCount = (answer + " " + q.explanation.en).split(/\s+/).length;
     run.nextAt = now + Math.max(7000, Math.round(wordCount * 290));
   }
   return true;

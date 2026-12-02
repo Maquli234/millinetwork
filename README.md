@@ -37,6 +37,7 @@ Example prompt:
 | File | What you can edit |
 | --- | --- |
 | `questions.js` | The seven topics, 43 multiple-choice questions, seven typed-command tasks, explanations and terminal samples. Legacy slots let existing runs finish the original quiz. |
+| `language.js` | English and Azerbaijani interface text and the language preference. |
 | `engine.js` | Text-only command grading, attempts, completion rules and score calculation. |
 | `app.js` | Rendering, browser saves, answer checking, keyboard controls and missed-question review. |
 | `index.html` | Page structure, banner and lab guide. |
@@ -45,5 +46,5 @@ Example prompt:
 
 ## Publish your edited copy
 
-Upload `index.html`, the four JavaScript/CSS source files (`questions.js`, `engine.js`, `app.js`, `styles.css`) and the entire `assets/` folder to a static host. Keep `index.html` at the site root. No build command is required. Share the host’s HTTPS link with students.
+Upload `index.html`, the JavaScript/CSS source files (`questions.js`, `language.js`, `engine.js`, `app.js`, `styles.css`) and the entire `assets/` folder to a static host. Keep `index.html` at the site root. No build command is required. Share the host’s HTTPS link with students.
 # millinetwork

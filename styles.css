@@ -206,3 +206,30 @@ dialog p, .review p, .review li { color: #c3d1e3; margin-top: 6px; }
   .terminal pre { padding: 10px 8px; font-size: .8125rem; scrollbar-width: thin; scrollbar-color: #425977 #101b2b; }
   aside { grid-template-columns: minmax(0, 1fr); }
 }
+
+.header-tools { display: flex; align-items: center; gap: 8px; }
+.header-tools .guide-button, .language-control { min-height: 44px; }
+.language-control {
+  position: relative; display: inline-flex; align-items: center;
+  border: 1px solid #344358; border-radius: 6px; background: #152031;
+}
+.language-control > i { position: absolute; left: 10px; color: var(--blue); pointer-events: none; }
+.language-control::after {
+  content: ""; position: absolute; right: 11px; width: 6px; height: 6px;
+  border: solid var(--muted); border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg); pointer-events: none;
+}
+.language-control select {
+  appearance: none; field-sizing: content; font: inherit; font-size: .875rem; min-height: 42px;
+  border: 0; border-radius: 5px; padding: 0 26px 0 33px; cursor: pointer; background: transparent; color: var(--ink);
+}
+.language-control option { background: var(--panel); }
+.language-control:focus-within { outline: 3px solid var(--blue); outline-offset: 3px; }
+.opttext, .track-title, .stat-label { overflow-wrap: anywhere; }
+.stat { min-width: 0; }
+.top-inner { flex-wrap: wrap; gap: 7px 12px; padding-block: 7px; }
+@media (max-width: 520px) {
+  .header-tools { margin-left: auto; }
+  .stat-label { align-items: baseline; }
+  .hero-meta { flex-wrap: wrap; }
+}

@@ -1,5 +1,6 @@
 "use strict";
 const paths = {
+  globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
   book:'<path d="M12 5.8C9.4 4 5.7 3.7 2.8 4.6v14c3-.9 6.5-.6 9.2 1.1 2.7-1.7 6.2-2 9.2-1.1v-14c-2.9-.9-6.6-.6-9.2 1.2Zm0 0v13.6"/>',
   clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>',
   save:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4m-4-11 2.5 2.5L16 8"/>',
@@ -34,7 +35,7 @@ function labText(value) {
 }
 
 function terminalOutput(sample) {
-  return '<figure class="terminal"><figcaption>' + icon("terminal") + 'Command output</figcaption>' +
+  return '<figure class="terminal"><figcaption>' + icon("terminal") + t("output") + '</figcaption>' +
     '<pre><code>' + escapeText(sample) + '</code></pre></figure>';
 }
 
@@ -54,7 +55,9 @@ function readSaved() {
 }
 function storageFailed() {
   storageAvailable = false;
-  $("save-status").textContent = "Browser storage is unavailable. Keep this tab open to finish.";
+  const label = $("save-status").querySelector("[data-text]");
+  label.dataset.text = "unsaved";
+  label.textContent = t("unsaved");
 }
 function save() {
   try {
@@ -78,28 +81,28 @@ function renderSidebar() {
     const number = topicTotals[i];
     return '<li class="track ' + (current ? 'active' : done ? 'done' : '') + '"' +
       (current ? ' aria-current="step"' : '') + '><span class="track-icon">' + icon(done ? 'correct' : topic.icon) +
-      '</span><span class="track-title">' + topic.name + '</span><span class="track-count" aria-label="' + number + ' questions">' +
-      number + ' Qs</span></li>';
+      '</span><span class="track-title">' + topic.name[language] + '</span><span class="track-count" aria-label="' + t("questions", {n: number}) + '">' +
+      t("countShort", {n: number}) + '</span></li>';
   }).join("");
-  $("stats").innerHTML = [[correct, "Correct", "good", "correct"], [missed, "Incorrect", "bad", "cross"],
-    [completed ? Math.round(correct / completed * 100) + "%" : "—", "Accuracy", "", "chart"]].map(([value, label, cls, symbol]) =>
+  $("stats").innerHTML = [[correct, "correct", "good", "correct"], [missed, "incorrect", "bad", "cross"],
+    [completed ? Math.round(correct / completed * 100) + "%" : "—", "accuracy", "", "chart"]].map(([value, label, cls, symbol]) =>
     '<div class="stat ' + cls + '"><span class="stat-value">' + value + '</span><span class="stat-label">' +
-    icon(symbol) + label + '</span></div>').join("");
+    icon(symbol) + t(label) + '</span></div>').join("");
 }
 
 function answerMarkup(q, value) {
-  return q.type === "command" ? '<code class="command-text">' + escapeText(value) + '</code>' : labText(q.options[value]);
+  return q.type === "command" ? '<code class="command-text">' + escapeText(value) + '</code>' : labText(q.options.find(option => option.id === value)[language]);
 }
 
 function reviewEntry(q, tries, index) {
-  const heading = q.type === "command" ? "Your commands, in order" : "Your choices, in order";
-  const answerLabel = q.type === "command" ? "Expected command" : "Correct answer";
-  return '<details><summary><code>Question ' + (index + 1) + '</code> · ' + labText(q.prompt) + '</summary>' +
+  const heading = q.type === "command" ? t("yourCommands") : t("yourChoices");
+  const answerLabel = q.type === "command" ? t("expected") : t("rightAnswer");
+  return '<details id="review-' + q.id + '"><summary><code>' + t("question") + ' ' + (index + 1) + '</code> · ' + labText(q.prompt[language]) + '</summary>' +
     (q.sample ? terminalOutput(q.sample) : '') +
     '<p><strong>' + heading + '</strong></p><ol>' +
     tries.map(value => '<li>' + answerMarkup(q, value) + '</li>').join("") + '</ol>' +
     '<p class="answer"><strong>' + answerLabel + '</strong> · ' + answerMarkup(q, q.answer) + '</p><p>' +
-    labText(q.explanation) + '</p></details>';
+    labText(q.explanation[language]) + '</p></details>';
 }
 
 function renderResults() {
@@ -110,12 +113,12 @@ function renderResults() {
     if (!answeredCorrectly(tries, q)) misses.push(reviewEntry(q, tries, index));
     else if (q.type === "command") commands.push(reviewEntry(q, tries, index));
   });
-  quiz.innerHTML = '<div class="eyebrow">' + icon("correct") + 'Session complete</div><h2 id="prompt" tabindex="-1" class="results-title">Your results</h2>' +
-    '<p class="scoreline"><strong>' + correct + ' / ' + QUESTIONS.length + '</strong> &nbsp; ' + Math.round(correct / QUESTIONS.length * 100) +
-    '%</p><p>' + correct + ' correct · ' + missed + ' incorrect</p><div class="actions"><button class="submit" id="restart">' +
-    icon("restart") + 'Restart quiz</button></div><section class="review"><h3>Missed questions</h3>' +
-    (missed ? misses.join("") : '<p>You answered every question correctly.</p>') + '</section>' +
-    (commands.length ? '<section class="review"><h3>Correctly answered commands</h3>' + commands.join("") + '</section>' : '');
+  quiz.innerHTML = '<div class="eyebrow">' + icon("correct") + t("complete") + '</div><h2 id="prompt" tabindex="-1" class="results-title">' + t("results") + '</h2>' +
+    '<p class="scoreline"><span class="sr">' + t("score") + ' </span><strong>' + correct + ' / ' + QUESTIONS.length + '</strong> &nbsp; ' + Math.round(correct / QUESTIONS.length * 100) +
+    '%</p><p>' + t("scoreCounts", {correct, missed}) + '</p><div class="actions"><button class="submit" id="restart">' +
+    icon("restart") + t("restart") + '</button></div><section class="review"><h3>' + t("missed") + '</h3>' +
+    (missed ? misses.join("") : '<p>' + t("perfect") + '</p>') + '</section>' +
+    (commands.length ? '<section class="review"><h3>' + t("correctCommands") + '</h3>' + commands.join("") + '</section>' : '');
 }
 
 function optionRow(q, choice, resolved) {
@@ -126,20 +129,20 @@ function optionRow(q, choice, resolved) {
   return '<label class="option ' + status + '"><input name="choice" type="radio" value="' + choice + '"' +
     (tried || resolved ? ' disabled' : '') + (run.selected === choice ? ' checked' : '') + '>' +
     '<span class="key" aria-hidden="true">' + "ABCD"[choice] + '</span><span class="opttext">' +
-    labText(q.options[choice]) + '</span>' +
-    (right || wrong ? '<span class="sr"> — ' + (right ? 'Correct answer' : 'Tried, incorrect') + '</span>' : '') +
+    answerMarkup(q, choice) + '</span>' +
+    (right || wrong ? '<span class="sr"> — ' + t(right ? "rightAnswer" : "tried") + '</span>' : '') +
     '<span class="marker" aria-hidden="true">' + (right ? icon("correct") : wrong ? icon("cross") : "") + '</span></label>';
 }
 
 function feedback(q, resolved) {
   if (!run.tries.length) return "";
   const correct = answeredCorrectly(run.tries, q);
-  const title = correct ? "Correct" : resolved ? "Incorrect" : "Incorrect — try again";
+  const title = t(correct ? "correctFeedback" : resolved ? "incorrectFeedback" : "again");
   return '<div class="feedback ' + (correct ? 'good' : '') + '" role="status"><div class="feedback-title">' +
     icon(correct ? "correct" : "cross") + title + '</div>' +
-    (resolved && q.type === "command" ? '<p><strong>Expected command</strong> · ' + answerMarkup(q, q.answer) + '</p>' :
-      resolved && !correct ? '<p><strong>Correct answer</strong> · ' + labText(q.options[q.answer]) + '</p>' : '') +
-    (resolved ? '<p>' + labText(q.explanation) + '</p>' : '') + '</div>';
+    (resolved && q.type === "command" ? '<p><strong>' + t("expected") + '</strong> · ' + answerMarkup(q, q.answer) + '</p>' :
+      resolved && !correct ? '<p><strong>' + t("rightAnswer") + '</strong> · ' + answerMarkup(q, q.answer) + '</p>' : '') +
+    (resolved ? '<p>' + labText(q.explanation[language]) + '</p>' : '') + '</div>';
 }
 
 // Draft writes are synchronous so an immediate refresh keeps the last keystroke.
@@ -163,10 +166,10 @@ function commandDraft() {
 function answerControls(q, resolved) {
   if (q.type !== "command") {
     return '<fieldset class="choices" aria-labelledby="prompt">' +
-      q.options.map((_, i) => optionRow(q, i, resolved)).join("") + '</fieldset>';
+      q.options.map(option => optionRow(q, option.id, resolved)).join("") + '</fieldset>';
   }
   const value = resolved ? run.tries.at(-1) : commandDraft();
-  return '<label class="command-label" for="command">Type the command</label>' +
+  return '<label class="command-label" for="command">' + t("typeCommand") + '</label>' +
     '<input id="command" class="command-input" type="text" autocomplete="off" autocapitalize="off" ' +
     'autocorrect="off" spellcheck="false" aria-describedby="prompt" value="' + escapeText(value) + '"' +
     (resolved ? ' readonly' : '') + '>';
@@ -180,22 +183,22 @@ function renderQuestion() {
   const topic = TOPICS[q.topic];
   const count = index + 1;
   const ticks = Array.from({length:3}, (_, i) => '<b class="' + (i >= left ? 'used' : '') + '"></b>').join("");
-  quiz.innerHTML = '<div class="section-meta"><span class="question-number">' + icon("terminal") + 'Question ' + String(count).padStart(2, "0") + ' <span class="total">/ 50</span></span>' +
+  quiz.innerHTML = '<div class="section-meta"><span class="question-number">' + icon("terminal") + t("question") + ' ' + (language === "en" ? String(count).padStart(2, "0") : count) + ' <span class="total">/ 50</span></span>' +
     '<span class="attempts"><span class="ticks" aria-hidden="true">' + ticks + '</span>' +
-    left + ' attempt' + (left === 1 ? '' : 's') + ' remaining</span></div>' +
-    '<div class="progress" role="progressbar" aria-label="Question position" aria-valuenow="' + count +
-    '" aria-valuemin="0" aria-valuemax="50" aria-valuetext="Question ' + count + ' of 50"><span style="width:' + count * 2 + '%"></span></div>' +
-    '<div class="topic-tag">' + icon(topic.icon) + topic.name + '</div>' +
-    '<h2 class="q-title" id="prompt" tabindex="-1">' + labText(q.prompt) + '</h2>' +
+    t(left === 1 ? "attempt" : "attempts", {n: left}) + '</span></div>' +
+    '<div class="progress" role="progressbar" aria-label="' + t("position") + '" aria-valuenow="' + count +
+    '" aria-valuemin="0" aria-valuemax="50" aria-valuetext="' + t("positionText", {n: count}) + '"><span style="width:' + count * 2 + '%"></span></div>' +
+    '<div class="topic-tag">' + icon(topic.icon) + topic.name[language] + '</div>' +
+    '<h2 class="q-title" id="prompt" tabindex="-1">' + labText(q.prompt[language]) + '</h2>' +
     (q.sample ? terminalOutput(q.sample) : '') +
     '<form id="answer-form">' + answerControls(q, resolved) + feedback(q, resolved) +
     '<div id="hint" role="status"></div><div class="actions">' +
-    (resolved ? '<span class="advance-note">' + (run.nextAt === null ? "Auto-advance paused" : index === 49 ? "Opening results shortly…" : "Next question shortly…") +
+    (resolved ? '<span class="advance-note">' + t(run.nextAt === null ? "paused" : index === 49 ? "opening" : "next") +
       '</span><button type="button" class="quiet" id="pause">' + icon(run.nextAt === null ? "play" : "pause") +
-      (run.nextAt === null ? 'Continue' : 'Pause') + '</button>' :
+      t(run.nextAt === null ? "continue" : "pause") + '</button>' :
       '<button type="submit" class="submit" id="check">' + icon("correct") +
-      'Check answer</button><span class="shortcuts">' + icon("keys") +
-      (q.type === "command" ? "" : "<kbd>A–D</kbd> select · ") + '<kbd>Enter</kbd> check</span>') +
+      t("check") + '</button><span class="shortcuts">' + icon("keys") +
+      (q.type === "command" ? "" : "<kbd>A–D</kbd> " + t("selectKey") + " · ") + '<kbd>Enter</kbd> ' + t("checkKey") + '</span>') +
     '</div></form>';
 }
 
@@ -250,6 +253,7 @@ quiz.addEventListener("input", e => {
   if (e.target.id !== "command" || e.target.readOnly) return;
   draft = {key: draftKey(), text: e.target.value};
   try { localStorage.setItem(draft.key, draft.text); } catch { storageFailed(); }
+  delete $("hint").dataset.text;
   $("hint").textContent = "";
 });
 
@@ -263,7 +267,8 @@ function submit() {
     if (message) {
       const hint = $("hint");
       hint.className = "hint";
-      hint.textContent = message;
+      hint.dataset.text = message;
+      hint.textContent = t(message);
       quiz.querySelector("input:enabled")?.focus({preventScroll:true});
       return false;
     }
@@ -307,9 +312,45 @@ guide.addEventListener("close", () => {
   if (run.nextAt !== null) change(() => {run.nextAt = Date.now() + 9000;});
   else render();
 });
+function translatePage() {
+  document.documentElement.lang = language;
+  $("language").value = language;
+  document.querySelectorAll("[data-text]").forEach(el => {
+    el.textContent = t(el.dataset.text, el.dataset);
+  });
+  // Only the two authored guide paragraphs contain inline emphasis.
+  document.querySelectorAll("[data-rich]").forEach(el => { el.innerHTML = t(el.dataset.rich); });
+  document.querySelectorAll("[data-label]").forEach(el => { el.setAttribute("aria-label", t(el.dataset.label)); });
+  document.querySelectorAll("[data-alt]").forEach(el => { el.alt = t(el.dataset.alt); });
+}
+
+function switchLanguage(next) {
+  if (next === language) return;
+  const expanded = Array.from(quiz.querySelectorAll("details[open]"), detail => detail.id);
+  const hintKey = $("hint")?.dataset.text;
+  const command = $("command");
+  const typed = command?.value;
+  language = next;
+  translatePage();
+  render();
+  if (command && $("command")) $("command").value = typed;
+  if (hintKey && $("hint")) {
+    $("hint").className = "hint";
+    $("hint").dataset.text = hintKey;
+    $("hint").textContent = t(hintKey);
+  }
+  expanded.forEach(id => { if ($(id)) $(id).open = true; });
+}
+
+$("language").addEventListener("change", e => {
+  switchLanguage(e.target.value);
+  try { localStorage.setItem(LANGUAGE_KEY, language); } catch { /* Keep this visit's preference. */ }
+});
 window.addEventListener("storage", e => {
+  if (e.key === LANGUAGE_KEY) switchLanguage(e.newValue === "az" ? "az" : "en");
   if (e.key !== SAVE_KEY) return;
   const next = readSaved();
   if (next) {run = next;render();}
 });
+translatePage();
 render();
